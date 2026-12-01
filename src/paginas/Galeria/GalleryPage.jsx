@@ -13,6 +13,15 @@ const brincantesPhotos = import.meta.glob(
   { eager: true, import: "default" },
 );
 
+const repeatedPhotoNames = new Set([
+  "Foto21",
+  "Foto66",
+  "Foto61",
+  "Foto65",
+  "Foto52",
+  "Foto44",
+]);
+
 const naturalPhotoPathSort = ([pathA], [pathB]) =>
   pathA.localeCompare(pathB, undefined, {
     numeric: true,
@@ -23,6 +32,10 @@ const filters = ["Todos", "Boi Pai do Campo", "Louceiras", "Fogosa", "Patrimôni
 
 const galleryEntries = [
   ...Object.entries(brincantesPhotos)
+    .filter(([path]) => {
+      const fileName = path.split("/").pop().replace(/\.[^.]+$/, "");
+      return !repeatedPhotoNames.has(fileName);
+    })
     .sort(naturalPhotoPathSort)
     .map(([path, image], index) => {
       const fileName = path.split("/").pop().replace(/\.[^.]+$/, "");
@@ -42,28 +55,22 @@ const galleryEntries = [
       };
     }),
   { category: "Fogosa", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 04", image: fogosa, link: "/fogosa" },
-  { category: "Boi Pai do Campo", title: "Foto antiga da capa da manifestação", type: "Fotografia", meta: "Registro histórico", image: boiPaiDoCampo, link: "/boi-pai-do-campo" },
   { category: "Louceiras", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 05", image: louceiras, link: "/louceiras" },
   { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 01", image: patrimonioMaterial, link: "/patrimonio-material" },
   { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 04", image: patrimonioMaterial, link: "/patrimonio-material" },
   { category: "Fogosa", title: "Registro audiovisual da manifestação", type: "Vídeo", meta: "Registro 01", image: fogosa, link: "/fogosa" },
-  { category: "Boi Pai do Campo", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 05", image: boiPaiDoCampo, link: "/boi-pai-do-campo" },
   { category: "Louceiras", title: "Registro audiovisual da manifestação", type: "Vídeo", meta: "Registro 03", image: louceiras, link: "/louceiras" },
   { category: "Fogosa", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 06", image: fogosa, link: "/fogosa" },
   { category: "Patrimônio Material", title: "Registro audiovisual do patrimônio", type: "Vídeo", meta: "Registro 02", image: patrimonioMaterial, link: "/patrimonio-material" },
   { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 05", image: patrimonioMaterial, link: "/patrimonio-material" },
-  { category: "Boi Pai do Campo", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 01", image: boiPaiDoCampo, link: "/boi-pai-do-campo" },
   { category: "Fogosa", title: "Registro audiovisual da manifestação", type: "Vídeo", meta: "Registro 03", image: fogosa, link: "/fogosa" },
   { category: "Louceiras", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 01", image: louceiras, link: "/louceiras" },
-  { category: "Boi Pai do Campo", title: "Registro audiovisual da manifestação", type: "Vídeo", meta: "Registro 06", image: boiPaiDoCampo, link: "/boi-pai-do-campo" },
   { category: "Patrimônio Material", title: "Documento relacionado ao patrimônio", type: "Documento", meta: "Registro 03", image: patrimonioMaterial, link: "/patrimonio-material" },
   { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 06", image: patrimonioMaterial, link: "/patrimonio-material" },
   { category: "Fogosa", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 02", image: fogosa, link: "/fogosa" },
   { category: "Louceiras", title: "Registro audiovisual da manifestação", type: "Vídeo", meta: "Registro 06", image: louceiras, link: "/louceiras" },
-  { category: "Boi Pai do Campo", title: "Registro audiovisual da manifestação", type: "Vídeo", meta: "Registro 04", image: boiPaiDoCampo, link: "/boi-pai-do-campo" },
   { category: "Fogosa", title: "Registro audiovisual da manifestação", type: "Vídeo", meta: "Registro 05", image: fogosa, link: "/fogosa" },
   { category: "Louceiras", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 02", image: louceiras, link: "/louceiras" },
-  { category: "Boi Pai do Campo", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 03", image: boiPaiDoCampo, link: "/boi-pai-do-campo" },
   { category: "Louceiras", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 04", image: louceiras, link: "/louceiras" },
 ];
 
