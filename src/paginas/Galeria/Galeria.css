@@ -184,8 +184,19 @@
 
 .gallery-card-body {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   margin-top: 12px;
+}
+
+.gallery-card-caption {
+  margin: 0;
+  color: var(--brown);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .gallery-card-link {

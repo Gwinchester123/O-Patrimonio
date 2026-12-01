@@ -86,11 +86,18 @@ export default function ImageViewer({
 
       <figure className="image-viewer-content">
         {selectedImage.src ? (
-          <img
-            className="image-viewer-image"
-            src={selectedImage.src}
-            alt={selectedImage.alt ?? ""}
-          />
+          <>
+            <img
+              className="image-viewer-image"
+              src={selectedImage.src}
+              alt={selectedImage.alt ?? ""}
+            />
+            {selectedImage.caption && (
+              <figcaption className="image-viewer-caption">
+                {selectedImage.caption}
+              </figcaption>
+            )}
+          </>
         ) : (
           <span className="image-viewer-placeholder" aria-hidden="true" />
         )}

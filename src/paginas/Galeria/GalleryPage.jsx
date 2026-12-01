@@ -4,12 +4,16 @@ import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import "./Galeria.css";
 import boiPaiDoCampo from "../../assets/Boi da Faceira em Festa Noturna.png";
-import fogosa from "../../assets/fogosa.jpeg";
 import louceiras from "../../assets/louceiras.jpeg";
 import patrimonioMaterial from "../../assets/header_1280x560.png";
 
 const brincantesPhotos = import.meta.glob(
   "../../imagens/Brincantes do Boi/*.{jpg,jpeg,png}",
+  { eager: true, import: "default" },
+);
+
+const fogosaFamilyPhotos = import.meta.glob(
+  "../../imagens/Fogosa/*/*.{jpg,jpeg,JPG,png}",
   { eager: true, import: "default" },
 );
 
@@ -54,22 +58,36 @@ const galleryEntries = [
         link: "/boi-pai-do-campo",
       };
     }),
-  { category: "Fogosa", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 04", image: fogosa, link: "/fogosa" },
+  ...Object.entries(fogosaFamilyPhotos)
+    .sort(naturalPhotoPathSort)
+    .map(([path, image], index) => {
+      const familyName = path
+        .split("/")
+        .slice(-2, -1)[0]
+        .replace(/^Familia\s+\d+\s+-\s*/i, "")
+        .trim();
+
+      return {
+        category: "Fogosa",
+        title: familyName,
+        type: "Fotografia",
+        meta: `Registro ${index + 1}`,
+        image,
+        imageAlt: `Fogosa - ${familyName}`,
+        caption: familyName,
+        link: "/fogosa",
+      };
+    }),
   { category: "Louceiras", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 05", image: louceiras, link: "/louceiras" },
   { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 01", image: patrimonioMaterial, link: "/patrimonio-material" },
   { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 04", image: patrimonioMaterial, link: "/patrimonio-material" },
-  { category: "Fogosa", title: "Registro audiovisual da manifestação", type: "Vídeo", meta: "Registro 01", image: fogosa, link: "/fogosa" },
   { category: "Louceiras", title: "Registro audiovisual da manifestação", type: "Vídeo", meta: "Registro 03", image: louceiras, link: "/louceiras" },
-  { category: "Fogosa", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 06", image: fogosa, link: "/fogosa" },
   { category: "Patrimônio Material", title: "Registro audiovisual do patrimônio", type: "Vídeo", meta: "Registro 02", image: patrimonioMaterial, link: "/patrimonio-material" },
   { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 05", image: patrimonioMaterial, link: "/patrimonio-material" },
-  { category: "Fogosa", title: "Registro audiovisual da manifestação", type: "Vídeo", meta: "Registro 03", image: fogosa, link: "/fogosa" },
   { category: "Louceiras", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 01", image: louceiras, link: "/louceiras" },
   { category: "Patrimônio Material", title: "Documento relacionado ao patrimônio", type: "Documento", meta: "Registro 03", image: patrimonioMaterial, link: "/patrimonio-material" },
   { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 06", image: patrimonioMaterial, link: "/patrimonio-material" },
-  { category: "Fogosa", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 02", image: fogosa, link: "/fogosa" },
   { category: "Louceiras", title: "Registro audiovisual da manifestação", type: "Vídeo", meta: "Registro 06", image: louceiras, link: "/louceiras" },
-  { category: "Fogosa", title: "Registro audiovisual da manifestação", type: "Vídeo", meta: "Registro 05", image: fogosa, link: "/fogosa" },
   { category: "Louceiras", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 02", image: louceiras, link: "/louceiras" },
   { category: "Louceiras", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 04", image: louceiras, link: "/louceiras" },
 ];
@@ -162,10 +180,14 @@ export default function GalleryPage() {
 
         <div className="gallery-grid">
           {visibleEntries.map((entry, index) => (
-            <article className="gallery-card" key={`${entry.category}-${entry.meta}`}>
+            <article
+              className="gallery-card"
+              key={`${entry.category}-${entry.meta}-${index}`}
+            >
               <div className="gallery-card-top">
-                <span className="gallery-card-tag">{entry.category}</span>
-                <span className="gallery-card-count">{entry.count}</span>
+                <span className="gallery-card-tag">
+                  {entry.category === "Fogosa" ? entry.caption ?? entry.category : entry.category}
+                </span>
               </div>
 
               <div className="gallery-card-thumb">
@@ -247,6 +269,7 @@ export default function GalleryPage() {
         images={filteredEntries.map((entry) => ({
           src: entry.image,
           alt: entry.imageAlt ?? entry.title,
+          caption: entry.caption,
         }))}
         selectedIndex={selectedImageIndex}
         onClose={() => setSelectedImageIndex(null)}
