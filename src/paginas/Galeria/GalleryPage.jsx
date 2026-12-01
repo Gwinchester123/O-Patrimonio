@@ -3,7 +3,7 @@ import ImageViewer from "../../components/ImageViewer/ImageViewer";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import "./Galeria.css";
-import boiPaiDoCampo from "../../assets/boi_pai_do_campo.png";
+import boiPaiDoCampo from "../../imagens/Boi_Pai_do_Campo/Brincantes do Boi/boi_pai_do_campo.png";
 import fogosa from "../../assets/fogosa.jpeg";
 import louceiras from "../../assets/louceiras.jpeg";
 import patrimonioMaterial from "../../assets/header_1280x560.png";
@@ -17,6 +17,11 @@ const filters = ["Todos", "Boi Pai do Campo", "Louceiras", "Fogosa", "Patrimôni
 
 const galleryEntries = [
   ...Object.entries(brincantesPhotos)
+    .filter(
+      ([path]) =>
+        !path.endsWith("/boi_pai_do_campo.png") &&
+        !path.endsWith("/boi-57-2.png"),
+    )
     .sort(([pathA], [pathB]) => pathA.localeCompare(pathB))
     .map(([path, image], index) => {
       const fileName = path.split("/").pop().replace(/\.[^.]+$/, "");
@@ -36,7 +41,7 @@ const galleryEntries = [
       };
     }),
   { category: "Fogosa", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 04", image: fogosa, link: "/fogosa" },
-  { category: "Boi Pai do Campo", title: "Registro audiovisual da manifestação", type: "Vídeo", meta: "Registro 02", image: boiPaiDoCampo, link: "/boi-pai-do-campo" },
+  { category: "Boi Pai do Campo", title: "Foto antiga da capa da manifestação", type: "Fotografia", meta: "Registro histórico", image: boiPaiDoCampo, link: "/boi-pai-do-campo" },
   { category: "Louceiras", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 05", image: louceiras, link: "/louceiras" },
   { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 01", image: patrimonioMaterial, link: "/patrimonio-material" },
   { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 04", image: patrimonioMaterial, link: "/patrimonio-material" },

@@ -1,6 +1,6 @@
 import Banner from "../Banner/Banner";
 import { Link } from "react-router-dom";
-import boiPaiDoCampo from "../../assets/boi_pai_do_campo.png";
+import boiPaiDoCampo from "../../assets/Boi da Faceira em Festa Noturna.png";
 import fogosa from "../../assets/fogosa.jpeg";
 import louceiras from "../../assets/louceiras.jpeg";
 import patrimonioMaterial from "../../assets/header_1280x560.png";

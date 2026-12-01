@@ -3,7 +3,7 @@ import "./Boi_Pai_do_Campo.css";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import CharacterViewer from "../../components/CharacterViewer/CharacterViewer";
-import boiPaiDoCampo from "../../assets/boi_pai_do_campo.png";
+import boiPaiDoCampoCapa from "../../assets/Boi da Faceira em Festa Noturna.png";
 import mestreChico from "../../imagens/Boi_Pai_do_Campo/Personagens Relacionados/Mestre Chico.jpg";
 import nossoBoi from "../../imagens/Boi_Pai_do_Campo/Personagens Relacionados/Nosso boi.png";
 import doutorDoBoi from "../../imagens/Boi_Pai_do_Campo/Personagens Relacionados/Dr.do Boi .png";
@@ -42,7 +42,7 @@ export default function BoiPaiDoCampoPage() {
         </section>
 
         <div className="manifestation-image-box">
-          <img src={boiPaiDoCampo} alt="Boi Pai do Campo" />
+          <img src={boiPaiDoCampoCapa} alt="Boi Pai do Campo em festa noturna" />
         </div>
 
         <section className="manifestation-row">
