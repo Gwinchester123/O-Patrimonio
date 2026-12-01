@@ -47,7 +47,7 @@ export default function FogosaPage() {
         <div className="louceiras-breadcrumb">
           <Link to="/">Início</Link>
           <span aria-hidden="true">/</span>
-          <a href="/#manifestacoes">Manifestações</a>
+          <Link to="/#manifestacoes">Manifestações</Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page">Fogosa</span>
         </div>
@@ -79,14 +79,6 @@ export default function FogosaPage() {
             </p>
           </div>
 
-          <aside className="louceiras-highlight">
-            <span>Em construção / escuta colaborativa</span>
-            <p>
-              Espaço reservado para contextualização, depoimentos e futuras
-              validações pela equipe do projeto.
-            </p>
-            <Link to="/acervo">Contribuir com um relato →</Link>
-          </aside>
         </section>
 
         <section className="louceiras-section">

@@ -34,7 +34,7 @@ export default function Header() {
         aria-label="Navegação principal"
       >
         <Link to="/" onClick={closeMenu}>Início</Link>
-        <a href="/#manifestacoes" onClick={closeMenu}>Manifestações</a>
+        <Link to="/#manifestacoes" onClick={closeMenu}>Manifestações</Link>
         <Link to="/galeria" onClick={closeMenu}>Galeria</Link>
         <Link to="/acervo" onClick={closeMenu}>Acervo</Link>
         <Link to="/sobre" onClick={closeMenu}>Sobre</Link>

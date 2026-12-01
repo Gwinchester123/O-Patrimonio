@@ -46,7 +46,7 @@ export default function LouceirasPage() {
         <div className="louceiras-breadcrumb">
           <Link to="/">Início</Link>
           <span aria-hidden="true">/</span>
-          <a href="/#manifestacoes">Manifestações</a>
+          <Link to="/#manifestacoes">Manifestações</Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page">Louceiras</span>
         </div>
@@ -72,15 +72,6 @@ export default function LouceirasPage() {
               fatos ainda não documentados.
             </p>
           </div>
-
-          <aside className="louceiras-highlight">
-            <span>Em construção / escuta comunitária</span>
-            <p>
-              Espaço reservado para contextualização, depoimentos e futuras
-              validações com o grupo de referência.
-            </p>
-            <Link to="/acervo">Conheça o acervo →</Link>
-          </aside>
         </section>
 
         <section className="louceiras-section">

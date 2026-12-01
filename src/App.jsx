@@ -14,9 +14,16 @@ import VLibrasWidget from "./components/VLibrasWidget/VLibrasWidget";
 import AccessibilityControls from "./components/AccessibilityControls/AccessibilityControls";
 
 function ScrollManifestationToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useLayoutEffect(() => {
+    if (pathname === "/" && hash === "#manifestacoes") {
+      document.getElementById("manifestacoes")?.scrollIntoView({
+        behavior: "instant",
+      });
+      return;
+    }
+
     if (
       [
         "/boi-pai-do-campo",
@@ -31,7 +38,7 @@ function ScrollManifestationToTop() {
     ) {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
 }

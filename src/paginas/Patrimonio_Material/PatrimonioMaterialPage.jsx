@@ -47,7 +47,7 @@ export default function PatrimonioMaterialPage() {
         <div className="louceiras-breadcrumb">
           <Link to="/">Início</Link>
           <span aria-hidden="true">/</span>
-          <a href="/#manifestacoes">Manifestações</a>
+          <Link to="/#manifestacoes">Manifestações</Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page">Patrimônio Material</span>
         </div>
@@ -78,14 +78,6 @@ export default function PatrimonioMaterialPage() {
             </p>
           </div>
 
-          <aside className="louceiras-highlight">
-            <span>Em construção / escuta colaborativa</span>
-            <p>
-              Espaço reservado para contextualização, identificação dos bens e
-              validação das informações com a comunidade.
-            </p>
-            <Link to="/acervo">Contribuir com um relato →</Link>
-          </aside>
         </section>
 
         <section className="louceiras-section">
