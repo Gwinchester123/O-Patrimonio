@@ -3,26 +3,27 @@ import ImageViewer from "../../components/ImageViewer/ImageViewer";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import "./Galeria.css";
-import boiPaiDoCampo from "../../imagens/Boi_Pai_do_Campo/Brincantes do Boi/boi_pai_do_campo.png";
+import boiPaiDoCampo from "../../assets/Boi da Faceira em Festa Noturna.png";
 import fogosa from "../../assets/fogosa.jpeg";
 import louceiras from "../../assets/louceiras.jpeg";
 import patrimonioMaterial from "../../assets/header_1280x560.png";
 
 const brincantesPhotos = import.meta.glob(
-  "../../imagens/Boi_Pai_do_Campo/Brincantes do Boi/*.{jpg,jpeg,png}",
+  "../../imagens/Brincantes do Boi/*.{jpg,jpeg,png}",
   { eager: true, import: "default" },
 );
+
+const naturalPhotoPathSort = ([pathA], [pathB]) =>
+  pathA.localeCompare(pathB, undefined, {
+    numeric: true,
+    sensitivity: "base",
+  });
 
 const filters = ["Todos", "Boi Pai do Campo", "Louceiras", "Fogosa", "Patrimônio Material"];
 
 const galleryEntries = [
   ...Object.entries(brincantesPhotos)
-    .filter(
-      ([path]) =>
-        !path.endsWith("/boi_pai_do_campo.png") &&
-        !path.endsWith("/boi-57-2.png"),
-    )
-    .sort(([pathA], [pathB]) => pathA.localeCompare(pathB))
+    .sort(naturalPhotoPathSort)
     .map(([path, image], index) => {
       const fileName = path.split("/").pop().replace(/\.[^.]+$/, "");
       const title = fileName
