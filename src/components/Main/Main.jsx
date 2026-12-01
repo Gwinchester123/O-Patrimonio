@@ -65,7 +65,11 @@ export default function Main() {
         <div className="cards">
           {manifestations.map((item) => (
             <Link className="card" to={item.link} key={item.title}>
-              <img src={item.image} alt={item.title} />
+              <img
+                className={item.title === "Boi Pai do Campo" ? "boi-card-image" : undefined}
+                src={item.image}
+                alt={item.title}
+              />
 
               <div className="card-body">
                 <span className="card-line"></span>

@@ -162,6 +162,10 @@
   object-fit: cover;
 }
 
+.gallery-card-thumb .gallery-card-boi-image {
+  object-position: center 58%;
+}
+
 .gallery-card-overlay {
   position: absolute;
   inset: auto 0 0;

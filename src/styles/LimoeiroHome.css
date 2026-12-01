@@ -420,6 +420,10 @@ a {
   object-fit: cover;
 }
 
+.card img.boi-card-image {
+  object-position: 12% center;
+}
+
 .card-body {
   display: flex;
   flex: 1;
@@ -761,6 +765,10 @@ a {
   .card img {
     height: clamp(200px, 52vw, 260px);
     object-position: center;
+  }
+
+  .card img.boi-card-image {
+    object-position: 12% center;
   }
 
   .card-body {

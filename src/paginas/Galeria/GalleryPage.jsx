@@ -55,6 +55,7 @@ const galleryEntries = [
         meta: `Brincante ${index + 1}`,
         image,
         imageAlt: `Brincante do Boi: ${fileName}`,
+        imageClassName: "gallery-card-boi-image",
         link: "/boi-pai-do-campo",
       };
     }),
@@ -200,7 +201,11 @@ export default function GalleryPage() {
                     setSelectedImageIndex((safePage - 1) * itemsPerPage + index);
                   }}
                 >
-                  <img src={entry.image} alt={entry.imageAlt ?? entry.title} />
+                  <img
+                    className={entry.imageClassName}
+                    src={entry.image}
+                    alt={entry.imageAlt ?? entry.title}
+                  />
                 </button>
               </div>
 
