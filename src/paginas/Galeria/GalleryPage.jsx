@@ -7,24 +7,7 @@ import "./Galeria.css";
 import boiPaiDoCampo from "../../assets/Boi da Faceira em Festa Noturna.png";
 import louceiras from "../../assets/louceiras.jpeg";
 import patrimonioMaterial from "../../assets/header_1280x560.png";
-import foto12 from "../../imagens/Brincantes do Boi/Foto12.png";
-import foto13 from "../../imagens/Brincantes do Boi/Foto13.png";
-import foto14 from "../../imagens/Brincantes do Boi/Foto14.png";
-import foto43 from "../../imagens/Brincantes do Boi/Foto43.jpeg";
-import foto67 from "../../imagens/Brincantes do Boi/Foto67.png";
-
-const localOnlyBrincantesPhotos = [
-  ["Foto12.png", foto12],
-  ["Foto13.png", foto13],
-  ["Foto14.png", foto14],
-  ["Foto43.jpeg", foto43],
-  ["Foto67.png", foto67],
-];
-
-const brincantesPhotos = [
-  ...Object.entries(boiPaiDoCampoImageUrls),
-  ...localOnlyBrincantesPhotos,
-];
+const brincantesPhotos = Object.entries(boiPaiDoCampoImageUrls);
 
 const fogosaFamilyPhotos = import.meta.glob(
   "../../imagens/Fogosa/*/*.{jpg,jpeg,JPG,png}",
