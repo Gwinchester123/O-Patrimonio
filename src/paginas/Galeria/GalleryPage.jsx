@@ -2,15 +2,29 @@ import { useRef, useState } from "react";
 import ImageViewer from "../../components/ImageViewer/ImageViewer";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
+import { boiPaiDoCampoImageUrls } from "../../data/boiPaiDoCampoImages";
 import "./Galeria.css";
 import boiPaiDoCampo from "../../assets/Boi da Faceira em Festa Noturna.png";
 import louceiras from "../../assets/louceiras.jpeg";
 import patrimonioMaterial from "../../assets/header_1280x560.png";
+import foto12 from "../../imagens/Brincantes do Boi/Foto12.png";
+import foto13 from "../../imagens/Brincantes do Boi/Foto13.png";
+import foto14 from "../../imagens/Brincantes do Boi/Foto14.png";
+import foto43 from "../../imagens/Brincantes do Boi/Foto43.jpeg";
+import foto67 from "../../imagens/Brincantes do Boi/Foto67.png";
 
-const brincantesPhotos = import.meta.glob(
-  "../../imagens/Brincantes do Boi/*.{jpg,jpeg,png}",
-  { eager: true, import: "default" },
-);
+const localOnlyBrincantesPhotos = [
+  ["Foto12.png", foto12],
+  ["Foto13.png", foto13],
+  ["Foto14.png", foto14],
+  ["Foto43.jpeg", foto43],
+  ["Foto67.png", foto67],
+];
+
+const brincantesPhotos = [
+  ...Object.entries(boiPaiDoCampoImageUrls),
+  ...localOnlyBrincantesPhotos,
+];
 
 const fogosaFamilyPhotos = import.meta.glob(
   "../../imagens/Fogosa/*/*.{jpg,jpeg,JPG,png}",
@@ -35,14 +49,14 @@ const naturalPhotoPathSort = ([pathA], [pathB]) =>
 const filters = ["Todos", "Boi Pai do Campo", "Louceiras", "Fogosa", "Patrimônio Material"];
 
 const galleryEntries = [
-  ...Object.entries(brincantesPhotos)
+  ...brincantesPhotos
     .filter(([path]) => {
-      const fileName = path.split("/").pop().replace(/\.[^.]+$/, "");
+      const fileName = path.replace(/\.[^.]+$/, "");
       return !repeatedPhotoNames.has(fileName);
     })
     .sort(naturalPhotoPathSort)
     .map(([path, image], index) => {
-      const fileName = path.split("/").pop().replace(/\.[^.]+$/, "");
+      const fileName = path.replace(/\.[^.]+$/, "");
       const title = fileName
         .replace(/[_-]+/g, " ")
         .replace(/\s+/g, " ")
