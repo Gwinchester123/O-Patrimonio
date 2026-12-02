@@ -1,8 +1,8 @@
 import Banner from "../Banner/Banner";
 import { Link } from "react-router-dom";
 import boiPaiDoCampo from "../../assets/Boi da Faceira em Festa Noturna.png";
-import fogosa from "../../assets/fogosa.jpeg";
-import louceiras from "../../assets/louceiras.jpeg";
+import fogosaCover from "../../assets/Inicial.png";
+import louceirasCover from "../../assets/Cópia de IMG_3171.JPG";
 import patrimonioMaterial from "../../assets/header_1280x560.png";
 
 const manifestations = [
@@ -15,14 +15,14 @@ const manifestations = [
   },
   {
     title: "Louceiras",
-    image: louceiras,
+    image: louceirasCover,
     link: "/louceiras",
     description:
       "Saberes manuais, histórias de vida e vínculos com o território.",
   },
   {
     title: "Fogosa",
-    image: fogosa,
+    image: fogosaCover,
     link: "/fogosa",
     description:
       "Relatos, imagens e registros reunidos para preservar sua memória.",

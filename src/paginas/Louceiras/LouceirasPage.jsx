@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import CharacterViewer from "../../components/CharacterViewer/CharacterViewer";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
-import louceiras from "../../assets/louceiras.jpeg";
+import louceirasCover from "../../assets/Cópia de IMG_3171.JPG";
 import "./Louceiras.css";
 
 const characteristics = [
@@ -59,7 +59,7 @@ export default function LouceirasPage() {
         </section>
 
         <figure className="louceiras-hero">
-          <img src={louceiras} alt="Registro da manifestação cultural Louceiras" />
+          <img src={louceirasCover} alt="Registro da manifestação cultural Louceiras" />
         </figure>
 
         <section className="louceiras-history">

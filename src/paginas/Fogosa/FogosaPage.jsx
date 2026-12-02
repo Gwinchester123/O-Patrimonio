@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import CharacterViewer from "../../components/CharacterViewer/CharacterViewer";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
-import fogosa from "../../assets/fogosa.jpeg";
+import fogosaCover from "../../assets/Inicial.png";
 import "./Fogosa.css";
 
 const characteristics = [
@@ -60,7 +60,7 @@ export default function FogosaPage() {
         </section>
 
         <figure className="louceiras-hero">
-          <img src={fogosa} alt="Registro da manifestação cultural Fogosa" />
+          <img src={fogosaCover} alt="Registro da manifestação cultural Fogosa" />
         </figure>
 
         <section className="louceiras-history">
