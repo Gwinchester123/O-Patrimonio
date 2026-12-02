@@ -82,13 +82,9 @@ const galleryEntries = [
   { category: "Louceiras", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 05", image: louceiras, link: "/louceiras" },
   { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 01", image: patrimonioMaterial, link: "/patrimonio-material" },
   { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 04", image: patrimonioMaterial, link: "/patrimonio-material" },
-  { category: "Louceiras", title: "Registro audiovisual da manifestação", type: "Vídeo", meta: "Registro 03", image: louceiras, link: "/louceiras" },
-  { category: "Patrimônio Material", title: "Registro audiovisual do patrimônio", type: "Vídeo", meta: "Registro 02", image: patrimonioMaterial, link: "/patrimonio-material" },
   { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 05", image: patrimonioMaterial, link: "/patrimonio-material" },
   { category: "Louceiras", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 01", image: louceiras, link: "/louceiras" },
-  { category: "Patrimônio Material", title: "Documento relacionado ao patrimônio", type: "Documento", meta: "Registro 03", image: patrimonioMaterial, link: "/patrimonio-material" },
   { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 06", image: patrimonioMaterial, link: "/patrimonio-material" },
-  { category: "Louceiras", title: "Registro audiovisual da manifestação", type: "Vídeo", meta: "Registro 06", image: louceiras, link: "/louceiras" },
   { category: "Louceiras", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 02", image: louceiras, link: "/louceiras" },
   { category: "Louceiras", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 04", image: louceiras, link: "/louceiras" },
 ];
@@ -152,13 +148,13 @@ export default function GalleryPage() {
         <div className="gallery-header">
           <div className="gallery-heading">
             <span className="gallery-kicker">GALERIA</span>
-            <h1>Imagens e vídeos da cultura local</h1>
+            <h1>Imagens da cultura local</h1>
           </div>
 
         </div>
 
         <p className="gallery-intro">
-          Selecione um filtro para encontrar imagens e vídeos de cada tradição local.
+          Selecione um filtro para encontrar imagens de cada tradição local.
         </p>
 
         <div className="gallery-toolbar">

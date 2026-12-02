@@ -1,6 +1,6 @@
 .image-viewer {
   position: fixed;
-  z-index: 1100;
+  z-index: 2100;
   inset: 0;
   display: flex;
   align-items: center;

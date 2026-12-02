@@ -23,6 +23,15 @@
   text-transform: uppercase;
 }
 
+.manifestation-topline a:hover {
+  color: var(--orange-dark);
+}
+
+.manifestation-topline a:focus-visible {
+  outline: 2px solid var(--orange-dark);
+  outline-offset: 3px;
+}
+
 .manifestation-slash {
   opacity: 0.6;
 }
@@ -183,6 +192,15 @@
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.38);
   box-shadow: 0 6px 18px rgba(46, 31, 19, 0.04);
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0.75, 0.25, 1),
+    box-shadow 0.28s ease;
+}
+
+.manifestation-person-card:hover,
+.manifestation-person-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(46, 31, 19, 0.12);
 }
 
 .manifestation-person-figure {
@@ -192,6 +210,12 @@
   border: 1px solid rgba(59, 40, 25, 0.06);
   border-radius: 10px;
   object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.manifestation-person-card:hover .manifestation-person-figure,
+.manifestation-person-card:focus-within .manifestation-person-figure {
+  transform: scale(1.04);
 }
 
 .manifestation-person-card:first-child .manifestation-person-figure {

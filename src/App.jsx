@@ -50,12 +50,53 @@ function FocusMainOnNavigation() {
   useLayoutEffect(() => {
     const heading = document.querySelector("#main-content h1");
     if (heading) {
-      document.title = `${heading.textContent.trim()} | O Patrimônio`;
+      document.title = heading.textContent.trim();
     }
 
-    if (previousPath.current === pathname) return;
+    const shouldFocusMain = previousPath.current !== pathname;
     previousPath.current = pathname;
-    document.getElementById("main-content")?.focus({ preventScroll: true });
+    if (shouldFocusMain) {
+      document.getElementById("main-content")?.focus({ preventScroll: true });
+    }
+
+    const main = document.getElementById("main-content");
+    const targets = main?.querySelectorAll(
+      ":scope > section, :scope > .gallery-header, :scope > .gallery-toolbar, " +
+        ":scope > .gallery-grid, :scope > .gallery-pagination, :scope > .about-details, " +
+        ".cards > .card, .gallery-grid > .gallery-card, .about-detail-row, " +
+        ".about-realization, .manifestation-person-card",
+    );
+
+    if (
+      !targets?.length ||
+      !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" },
+    );
+
+    targets.forEach((target) => {
+      target.classList.add("scroll-reveal");
+      if (target.getBoundingClientRect().top < window.innerHeight * 0.9) {
+        target.classList.add("is-visible");
+      } else {
+        observer.observe(target);
+      }
+    });
+
+    return () => observer.disconnect();
   }, [pathname]);
 
   return null;

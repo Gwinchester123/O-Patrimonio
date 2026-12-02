@@ -3,6 +3,10 @@
   color: var(--text);
 }
 
+.filter-button:hover {
+  transform: translateY(-2px);
+}
+
 .gallery-shell {
   max-width: 1160px;
   margin: 0 auto;
@@ -78,7 +82,11 @@
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .filter-button:hover,
@@ -101,6 +109,15 @@
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.12);
   box-shadow: 0 10px 26px rgba(39, 28, 18, 0.04);
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0.75, 0.25, 1),
+    box-shadow 0.28s ease;
+}
+
+.gallery-card:hover,
+.gallery-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(39, 28, 18, 0.11);
 }
 
 .gallery-card-top {
@@ -160,6 +177,12 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.gallery-card:hover .gallery-card-thumb img,
+.gallery-card:focus-within .gallery-card-thumb img {
+  transform: scale(1.05);
 }
 
 .gallery-card-thumb .gallery-card-boi-image {
@@ -219,11 +242,16 @@
   font-weight: 600;
   letter-spacing: 0.03em;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .gallery-card-link:hover {
   background: var(--orange-dark);
+  transform: translateY(-2px);
 }
 
 .gallery-pagination {
@@ -245,6 +273,16 @@
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.page-button:hover:not(:disabled),
+.page-number:hover:not(.active) {
+  transform: translateY(-2px);
 }
 
 .page-button {

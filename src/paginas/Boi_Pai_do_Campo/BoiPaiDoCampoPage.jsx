@@ -29,9 +29,11 @@ export default function BoiPaiDoCampoPage() {
 
       <main id="main-content" className="manifestation-shell" tabIndex={-1}>
         <div className="manifestation-topline">
-          <span>Manifestações</span>
-          <span className="manifestation-slash">/</span>
-          <span>Boi Pai do Campo</span>
+          <Link to="/">Início</Link>
+          <span className="manifestation-slash" aria-hidden="true">/</span>
+          <Link to="/#manifestacoes">Manifestações</Link>
+          <span className="manifestation-slash" aria-hidden="true">/</span>
+          <span aria-current="page">Boi Pai do Campo</span>
         </div>
 
         <section className="manifestation-header">

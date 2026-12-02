@@ -16,6 +16,18 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+  transform-origin: center;
+  animation: hero-background-zoom 55s ease-in-out infinite alternate;
+}
+
+@keyframes hero-background-zoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.075);
+  }
 }
 
 .hero-overlay {
@@ -114,5 +126,11 @@
     margin-top: 6px;
     padding: 0 12px;
     font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-background {
+    animation: none;
   }
 }

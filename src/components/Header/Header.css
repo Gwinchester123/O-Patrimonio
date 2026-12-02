@@ -29,13 +29,37 @@
 }
 
 .topbar nav a {
+  position: relative;
   font-size: 16px;
   color: #d9cdbc;
   transition: color 0.2s ease;
 }
 
+.topbar nav a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  left: 0;
+  height: 2px;
+  background: #c77b2a;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.24s ease;
+}
+
 .topbar nav a:hover {
   color: #e39a4c;
+}
+
+.topbar nav a:hover::after,
+.topbar nav a:focus-visible::after,
+.topbar nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.topbar nav a[aria-current="page"] {
+  color: #fff7e9;
 }
 
 .menu-toggle {

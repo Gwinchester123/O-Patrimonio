@@ -4,99 +4,63 @@ import Footer from "../../components/Footer/Footer";
 import "./SobrePage.css";
 import bannerImage from "../../assets/header_1280x560.png";
 
-const pilares = [
-  {
-    title: "Preservação",
-    text: "Documentamos e compartilhamos histórias, saberes e expressões que fazem parte da identidade local.",
-  },
-  {
-    title: "Memória",
-    text: "Reunimos registros e relatos para manter viva a memória de Limoeiro do Norte e do seu povo.",
-  },
-  {
-    title: "Comunidade",
-    text: "Valorizamos as pessoas, os territórios e as tradições que constituem a cultura do município.",
-  },
-  {
-    title: "Acesso",
-    text: "Criamos um espaço digital acessível para conhecer o patrimônio cultural de forma simples e inspiradora.",
-  },
-];
-
 export default function SobrePage() {
   return (
     <div className="about-page">
       <Header />
 
       <main id="main-content" className="about-shell" tabIndex={-1}>
-        <section className="about-hero">
+        <nav className="about-breadcrumb" aria-label="Navegação estrutural">
+          <Link to="/">Início</Link>
+          <span aria-hidden="true">›</span>
+          <span aria-current="page">Sobre</span>
+        </nav>
+
+        <section className="about-hero" aria-labelledby="about-title">
           <div className="about-hero-copy">
-            <span className="eyebrow">O PROJETO</span>
-            <h1>
-              Sobre <em>O Patrimônio</em>
-            </h1>
+            <h1 id="about-title">Sobre</h1>
+            <span className="about-title-accent" aria-hidden="true"></span>
             <p>
-              O Patrimônio é um portal dedicado à preservação e divulgação das
-              manifestações culturais, tradições e memórias de Limoeiro do Norte, no
-              Ceará.
+              O Patrimônio é um portal cultural que reúne registros, histórias e
+              expressões da identidade de Limoeiro do Norte, contribuindo para
+              preservar e divulgar a memória cultural do município.
             </p>
-
-            <div className="about-actions">
-              <Link className="button button-primary" to="/">
-                Voltar para a home
-              </Link>
-              <Link className="button button-outline" to="/galeria">
-                Ver galeria
-              </Link>
-            </div>
           </div>
 
-          <div className="about-hero-visual">
-            <img src={bannerImage} alt="Paisagem e cultura de Limoeiro do Norte" />
-          </div>
+          <figure className="about-hero-visual">
+            <img
+              src={bannerImage}
+              alt="Ilustração de uma praça com igreja e palmeiras ao entardecer"
+            />
+          </figure>
         </section>
 
-        <section className="about-section">
-          <div className="section-heading">
-            <span className="eyebrow">Pilares do projeto</span>
-            <h2>Tradições, memória e comunidade em diálogo</h2>
-          </div>
-
-          <div className="about-grid">
-            {pilares.map((item) => (
-              <article className="about-card" key={item.title}>
-                <span className="card-line"></span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="about-story">
-          <div className="story-copy">
-            <span className="eyebrow">Nossa intenção</span>
-            <h2>Um espaço para conhecer a cultura viva do território</h2>
-          </div>
-
-          <div className="story-texts">
+        <div className="about-details">
+          <section className="about-detail-row" aria-labelledby="about-origin">
+            <h2 id="about-origin">Nossa origem</h2>
             <p>
-              Trata-se de um projeto acadêmico e cultural com o objetivo de reunir
-              registros, relatos e imagens que ajudam a compreender as expressões
-              tradicionais que ainda fazem parte da vida cotidiana do município.
+              O portal foi desenvolvido como projeto acadêmico para organizar e
+              divulgar informações sobre manifestações e referências culturais de
+              Limoeiro do Norte.
             </p>
+          </section>
+
+          <section className="about-detail-row" aria-labelledby="about-purpose">
+            <h2 id="about-purpose">Nosso propósito</h2>
             <p>
-              A proposta é valorizar não apenas os bens materiais, mas também os
-              saberes, as festas, os personagens, as memória e as histórias que
-              conectam as comunidades ao seu território e à sua identidade.
+              Valorizar as manifestações culturais, reunir registros e histórias e
+              facilitar o acesso à memória cultural do município.
             </p>
+          </section>
+
+          <section className="about-realization" aria-labelledby="about-realization-title">
+            <h2 id="about-realization-title">Realização</h2>
             <p>
-              Ao criar um espaço digital organizado e acessível, o projeto busca
-              ampliar o alcance do patrimônio cultural local e incentivar a sua
-              continuidade, reconhecimento e cuidado.
+              Projeto acadêmico de divulgação do patrimônio cultural de Limoeiro do
+              Norte.
             </p>
-          </div>
-        </section>
+          </section>
+        </div>
       </main>
 
       <Footer />

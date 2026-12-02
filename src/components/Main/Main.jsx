@@ -66,7 +66,13 @@ export default function Main() {
           {manifestations.map((item) => (
             <Link className="card" to={item.link} key={item.title}>
               <img
-                className={item.title === "Boi Pai do Campo" ? "boi-card-image" : undefined}
+                className={
+                  item.title === "Boi Pai do Campo"
+                    ? "boi-card-image"
+                    : item.title === "Patrimônio Material"
+                      ? "patrimonio-material-card-image"
+                      : undefined
+                }
                 src={item.image}
                 alt={item.title}
               />
@@ -89,35 +95,24 @@ export default function Main() {
 
       <section className="about section" id="sobre">
         <div className="about-copy">
-          <span className="eyebrow">O PROJETO</span>
-
           <h2>
             Sobre <em>O Patrimônio</em>
           </h2>
 
           <p>
-            O Patrimônio é um portal dedicado à preservação e divulgação das
-            manifestações tradicionais de Limoeiro do Norte, município
-            localizado na região do Baixo Jaguaribe, no Ceará.
+            O Patrimônio é um portal dedicado à valorização e divulgação da cultura de
+            Limoeiro do Norte, reunindo suas manifestações, histórias e tradições.
           </p>
 
           <p>
-            Trata-se de um projeto acadêmico, desenvolvido com o objetivo de
-            criar um espaço digital acessível onde visitantes possam conhecer as
-            manifestações, suas histórias e suas expressões atuais.
+            Desenvolvido como projeto acadêmico, busca criar um espaço digital acessível
+            para preservar e compartilhar a memória cultural do município.
           </p>
 
-          <Link className="button button-outline" to="/sobre">
+          <Link className="home-about-button" to="/sobre">
             Saiba mais sobre o projeto
+            <span aria-hidden="true">→</span>
           </Link>
-        </div>
-
-        <div className="about-image">
-          <div className="image-placeholder">
-            <span>▧</span>
-
-            <small>IMAGEM</small>
-          </div>
         </div>
       </section>
 
