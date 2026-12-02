@@ -4,7 +4,7 @@ import "./Footer.css";
 export default function Footer() {
   return (
     <footer className="footer" id="acervo">
-      <div>
+      <div className="footer-intro">
         <strong>O Patrimônio</strong>
 
         <p>
@@ -13,7 +13,7 @@ export default function Footer() {
         </p>
       </div>
 
-      <div>
+      <div className="footer-contact">
         <span className="footer-title">CONTATO</span>
 
         <p>
@@ -30,10 +30,12 @@ export default function Footer() {
       <div className="footer-bottom">
         <span>© O Patrimônio · projeto de portal cultural</span>
 
-        <div className="footer-links">
-          <Link to="/termos-de-uso">Termos de Uso</Link>
-          <Link to="/politica-de-privacidade">Política de Privacidade</Link>
-          <span>Limoeiro do Norte · Ceará</span>
+        <div className="footer-meta">
+          <div className="footer-links">
+            <Link to="/termos-de-uso">Termos de Uso</Link>
+            <Link to="/politica-de-privacidade">Política de Privacidade</Link>
+          </div>
+          <span className="footer-location">Limoeiro do Norte · Ceará</span>
         </div>
       </div>
     </footer>

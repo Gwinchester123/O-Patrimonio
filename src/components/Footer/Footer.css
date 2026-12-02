@@ -51,6 +51,12 @@
   gap: 14px;
 }
 
+.footer-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
 .footer-links a {
   color: #d7c8b4;
   text-decoration: underline;
@@ -63,18 +69,35 @@
 
 @media (max-width: 800px) {
   .footer {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
     gap: 22px;
-    padding-bottom: 65px;
+  }
+
+  .footer p {
+    overflow-wrap: anywhere;
   }
 
   .footer-bottom {
+    position: static;
+    left: auto;
+    right: auto;
+    bottom: auto;
     flex-direction: column;
-    gap: 5px;
+    gap: 12px;
+  }
+
+  .footer-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
   }
 
   .footer-links {
+    flex-direction: column;
+    align-items: flex-start;
     flex-wrap: wrap;
+    gap: 10px;
   }
 }
 
