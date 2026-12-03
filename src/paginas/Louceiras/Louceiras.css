@@ -268,6 +268,8 @@
   border: 1px solid rgba(59, 40, 25, 0.06);
   border-radius: 10px;
   background: linear-gradient(135deg, rgba(199, 123, 42, 0.3), rgba(59, 40, 25, 0.16));
+  object-fit: cover;
+  object-position: center 85%;
 }
 
 .louceiras-person h3 {

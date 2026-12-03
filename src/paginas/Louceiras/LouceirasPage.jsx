@@ -3,6 +3,7 @@ import CharacterViewer from "../../components/CharacterViewer/CharacterViewer";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import louceirasCover from "../../assets/optimized/louceiras-cover.jpg";
+import { louceirasFamilies } from "../../data/louceirasImages";
 import "./Louceiras.css";
 
 const characteristics = [
@@ -27,14 +28,16 @@ const characteristics = [
 ];
 
 const people = [
-  { title: "Família Braúna", description: "Louceiras" },
-  { title: "Família Pequeno", description: "Louceiras" },
-];
-
-const records = [
-  { type: "Fotografia", title: "Registro 01" },
-  { type: "Vídeo", title: "Registro 02" },
-  { type: "Documento", title: "Registro 03" },
+  {
+    title: "Família Braúna",
+    image: louceirasFamilies[0].images[0],
+    thumbnail: louceirasFamilies[0].thumbnails[0],
+  },
+  {
+    title: "Família Pequeno",
+    image: louceirasFamilies[1].images[7],
+    thumbnail: louceirasFamilies[1].thumbnails[7],
+  },
 ];
 
 export default function LouceirasPage() {
@@ -100,7 +103,6 @@ export default function LouceirasPage() {
             <div>
               <span className="louceiras-kicker">Memória e comunidade</span>
               <h2>Personagens relacionados</h2>
-              <p>Perfis e vozes que ajudam a contar esta manifestação.</p>
             </div>
           </div>
 
@@ -112,32 +114,6 @@ export default function LouceirasPage() {
           />
         </section>
 
-        <section className="louceiras-section louceiras-records-section">
-          <div className="louceiras-section-heading louceiras-records-heading">
-            <div>
-              <span className="louceiras-kicker">Acervo</span>
-              <h2>Registros relacionados</h2>
-              <p>Imagens, vídeos e documentos associados às Louceiras.</p>
-            </div>
-            <Link className="louceiras-gallery-link" to="/galeria">
-              Ver na galeria <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-
-          <div className="louceiras-records">
-            {records.map((record) => (
-              <Link
-                className="louceiras-record"
-                to="/galeria"
-                key={record.title}
-                aria-label={`${record.type}, ${record.title}: abrir galeria`}
-              >
-                <span>{record.type}</span>
-                <h3>{record.title}</h3>
-              </Link>
-            ))}
-          </div>
-        </section>
       </main>
 
       <Footer />

@@ -21,6 +21,7 @@ export default function CharacterViewer({
         {characters.map((character, index) => {
           const title = character.nome ?? character.title;
           const image = character.image ?? character.imagem;
+          const thumbnail = character.thumbnail ?? image;
           const TitleTag = titleTag;
 
           return (
@@ -46,7 +47,7 @@ export default function CharacterViewer({
               {image ? (
                 <img
                   className={imageClassName}
-                  src={image}
+                  src={thumbnail}
                   alt=""
                   aria-hidden="true"
                   loading={index === 0 ? "eager" : "lazy"}
