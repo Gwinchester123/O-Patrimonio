@@ -527,9 +527,7 @@ a {
 }
 
 .about {
-  width: 100vw;
   min-height: 531px;
-  margin-left: calc(50% - 50vw);
   display: flex;
   align-items: center;
   justify-content: center;
