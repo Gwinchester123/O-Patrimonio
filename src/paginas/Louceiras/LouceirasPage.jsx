@@ -102,7 +102,7 @@ export default function LouceirasPage() {
           <div className="louceiras-section-heading louceiras-people-heading">
             <div>
               <span className="louceiras-kicker">Memória e comunidade</span>
-              <h2>Personagens relacionados</h2>
+              <h2>Famílias Relacionadas</h2>
             </div>
           </div>
 
