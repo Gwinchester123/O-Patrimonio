@@ -1,5 +1,7 @@
 const cloudinaryBaseUrl =
   "https://res.cloudinary.com/nmvcfqcp/image/upload/f_auto,q_auto";
+const cloudinaryThumbnailBaseUrl =
+  "https://res.cloudinary.com/nmvcfqcp/image/upload/w_640,c_limit,f_auto";
 
 const boiPaiDoCampoPhotoFiles = [
   "Foto01.png",
@@ -77,5 +79,12 @@ export const boiPaiDoCampoImageUrls = Object.fromEntries(
   boiPaiDoCampoPhotoFiles.map((fileName) => [
     fileName,
     `${cloudinaryBaseUrl}/${fileName}`,
+  ]),
+);
+
+export const boiPaiDoCampoThumbnailUrls = Object.fromEntries(
+  boiPaiDoCampoPhotoFiles.map((fileName) => [
+    fileName,
+    `${cloudinaryThumbnailBaseUrl}/${fileName}`,
   ]),
 );

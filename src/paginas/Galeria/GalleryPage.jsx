@@ -2,7 +2,10 @@ import { useRef, useState } from "react";
 import ImageViewer from "../../components/ImageViewer/ImageViewer";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
-import { boiPaiDoCampoImageUrls } from "../../data/boiPaiDoCampoImages";
+import {
+  boiPaiDoCampoImageUrls,
+  boiPaiDoCampoThumbnailUrls,
+} from "../../data/boiPaiDoCampoImages";
 import { fogosaFamilies } from "../../data/fogosaImages";
 import "./Galeria.css";
 import boiPaiDoCampo from "../../assets/Boi da Faceira em Festa Noturna.png";
@@ -47,6 +50,7 @@ const galleryEntries = [
         type: "Fotografia",
         meta: `Brincante ${index + 1}`,
         image,
+        thumbnail: boiPaiDoCampoThumbnailUrls[path],
         imageAlt: `Brincante do Boi: ${fileName}`,
         imageClassName: "gallery-card-boi-image",
         link: "/boi-pai-do-campo",
@@ -60,6 +64,7 @@ const galleryEntries = [
       type: "Fotografia",
       meta: `${family.id}-${index + 1}`,
       image,
+      thumbnail: family.thumbnails[index],
       imageAlt: `${family.title} - Foto ${String(index + 1).padStart(2, "0")}`,
       caption: family.title,
       link: "/fogosa",
@@ -152,7 +157,7 @@ export default function GalleryPage() {
         >
           <img
             className={entry.imageClassName}
-            src={entry.image}
+            src={entry.thumbnail ?? entry.image}
             alt={entry.imageAlt ?? entry.title}
             loading={loadEagerly ? "eager" : "lazy"}
             decoding="async"
