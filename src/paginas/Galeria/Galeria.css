@@ -200,6 +200,10 @@
   object-position: center 58%;
 }
 
+.gallery-card-thumb .gallery-card-louceiras-image {
+  object-position: center 30%;
+}
+
 .gallery-card-overlay {
   position: absolute;
   inset: auto 0 0;

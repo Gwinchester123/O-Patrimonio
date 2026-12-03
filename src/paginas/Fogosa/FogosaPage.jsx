@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import CharacterViewer from "../../components/CharacterViewer/CharacterViewer";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
-import fogosaCover from "../../assets/Inicial.png";
+import fogosaCover from "../../assets/optimized/fogosa-cover.jpg";
 import "./Fogosa.css";
 
 const characteristics = [

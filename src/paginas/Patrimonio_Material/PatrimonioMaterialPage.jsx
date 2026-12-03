@@ -4,7 +4,7 @@ import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import ImageViewer from "../../components/ImageViewer/ImageViewer";
 import camara from "../../assets/camara-municipal.jpeg";
-import casaJudite from "../../assets/casa-judite.png";
+import casaJudite from "../../assets/optimized/casa-judite.jpg";
 import casaraoCvt from "../../assets/casarao-cvt.jpeg";
 import villaEstacio from "../../assets/casarao-villa-estacio.jpeg";
 import colegio from "../../assets/colegio-diocesano.jpeg";

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import "./SobrePage.css";
-import bannerImage from "../../assets/header_1280x560.png";
+import bannerImage from "../../assets/optimized/patrimonio-cover.jpg";
 
 export default function SobrePage() {
   return (

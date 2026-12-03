@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import CharacterViewer from "../../components/CharacterViewer/CharacterViewer";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
-import louceirasCover from "../../assets/Cópia de IMG_3171.JPG";
+import louceirasCover from "../../assets/optimized/louceiras-cover.jpg";
 import "./Louceiras.css";
 
 const characteristics = [

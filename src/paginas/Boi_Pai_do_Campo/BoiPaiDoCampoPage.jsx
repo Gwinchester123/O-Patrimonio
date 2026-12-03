@@ -3,10 +3,10 @@ import "./Boi_Pai_do_Campo.css";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import CharacterViewer from "../../components/CharacterViewer/CharacterViewer";
-import boiPaiDoCampoCapa from "../../assets/Boi da Faceira em Festa Noturna.png";
-import mestreChico from "../../imagens/Boi_Pai_do_Campo/Personagens Relacionados/Mestre Chico.jpg";
-import nossoBoi from "../../imagens/Boi_Pai_do_Campo/Personagens Relacionados/Nosso boi.png";
-import doutorDoBoi from "../../imagens/Boi_Pai_do_Campo/Personagens Relacionados/Dr.do Boi .png";
+import boiPaiDoCampoCapa from "../../assets/optimized/boi-pai-do-campo-cover.jpg";
+import mestreChico from "../../assets/optimized/mestre-chico.jpg";
+import nossoBoi from "../../assets/optimized/nosso-boi.jpg";
+import doutorDoBoi from "../../assets/optimized/dr-do-boi.jpg";
 
 const personagens = [
   { nome: "Mestre Chico", imagem: mestreChico },

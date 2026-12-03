@@ -10,8 +10,7 @@ import {
 import { fogosaFamilies } from "../../data/fogosaImages";
 import { louceirasFamilies } from "../../data/louceirasImages";
 import "./Galeria.css";
-import boiPaiDoCampo from "../../assets/Boi da Faceira em Festa Noturna.png";
-import patrimonioMaterial from "../../assets/header_1280x560.png";
+import patrimonioMaterial from "../../assets/optimized/patrimonio-cover.jpg";
 const brincantesPhotos = Object.entries(boiPaiDoCampoImageUrls);
 const familiesByCategory = {
   Fogosa: fogosaFamilies,
@@ -88,6 +87,7 @@ const galleryEntries = [
       thumbnail: family.thumbnails[index],
       viewerImage: family.viewerImages[index],
       imageAlt: `${family.title} - Foto ${String(index + 1).padStart(2, "0")}`,
+      imageClassName: "gallery-card-louceiras-image",
       caption: family.title,
       link: "/louceiras",
     })),
