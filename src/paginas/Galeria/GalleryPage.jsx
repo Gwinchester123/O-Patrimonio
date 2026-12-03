@@ -89,7 +89,10 @@ export default function GalleryPage() {
   const selectedEntry =
     selectedImageIndex === null ? null : filteredEntries[selectedImageIndex];
 
-  const totalPages = Math.max(1, Math.ceil(filteredEntries.length / itemsPerPage));
+  const totalPages =
+    activeFilter === "Fogosa"
+      ? fogosaFamilies.length
+      : Math.max(1, Math.ceil(filteredEntries.length / itemsPerPage));
   const safePage = Math.min(currentPage, totalPages);
   const visibleEntries = filteredEntries.slice((safePage - 1) * itemsPerPage, safePage * itemsPerPage);
   const visiblePageCount = Math.min(5, totalPages);
@@ -207,7 +210,7 @@ export default function GalleryPage() {
 
         {activeFilter === "Fogosa" ? (
           <div className="gallery-family-sections">
-            {fogosaFamilies.map((family) => (
+            {fogosaFamilies.slice(safePage - 1, safePage).map((family) => (
               <section
                 className="gallery-family-section"
                 key={family.id}
@@ -235,50 +238,48 @@ export default function GalleryPage() {
           </div>
         )}
 
-        {activeFilter !== "Fogosa" && (
-          <nav className="gallery-pagination" aria-label="Paginação da galeria">
-            <button
-              type="button"
-              className="page-button page-button-prev"
-              aria-label="Página anterior"
-              onClick={() => handlePageChange(safePage - 1)}
-              disabled={safePage === 1}
-            >
-              ← Anterior
-            </button>
+        <nav className="gallery-pagination" aria-label="Paginação da galeria">
+          <button
+            type="button"
+            className="page-button page-button-prev"
+            aria-label="Página anterior"
+            onClick={() => handlePageChange(safePage - 1)}
+            disabled={safePage === 1}
+          >
+            ← Anterior
+          </button>
 
-            <div className="page-number-group">
-              {pageItems.map((item) =>
-                typeof item === "number" ? (
-                  <button
-                    key={item}
-                    type="button"
-                    className={item === safePage ? "page-number active" : "page-number"}
-                    aria-label={`Ir para a página ${item}`}
-                    aria-current={item === safePage ? "page" : undefined}
-                    onClick={() => handlePageChange(item)}
-                  >
-                    {item}
-                  </button>
-                ) : (
-                  <span key={item} className="page-ellipsis" aria-hidden="true">
-                    …
-                  </span>
-                ),
-              )}
-            </div>
+          <div className="page-number-group">
+            {pageItems.map((item) =>
+              typeof item === "number" ? (
+                <button
+                  key={item}
+                  type="button"
+                  className={item === safePage ? "page-number active" : "page-number"}
+                  aria-label={`Ir para a página ${item}`}
+                  aria-current={item === safePage ? "page" : undefined}
+                  onClick={() => handlePageChange(item)}
+                >
+                  {item}
+                </button>
+              ) : (
+                <span key={item} className="page-ellipsis" aria-hidden="true">
+                  …
+                </span>
+              ),
+            )}
+          </div>
 
-            <button
-              type="button"
-              className="page-button page-button-next"
-              aria-label="Próxima página"
-              onClick={() => handlePageChange(safePage + 1)}
-              disabled={safePage === totalPages}
-            >
-              Próxima →
-            </button>
-          </nav>
-        )}
+          <button
+            type="button"
+            className="page-button page-button-next"
+            aria-label="Próxima página"
+            onClick={() => handlePageChange(safePage + 1)}
+            disabled={safePage === totalPages}
+          >
+            Próxima →
+          </button>
+        </nav>
 
       </main>
 
