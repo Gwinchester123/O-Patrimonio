@@ -3,16 +3,12 @@ import ImageViewer from "../../components/ImageViewer/ImageViewer";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import { boiPaiDoCampoImageUrls } from "../../data/boiPaiDoCampoImages";
+import { fogosaFamilies } from "../../data/fogosaImages";
 import "./Galeria.css";
 import boiPaiDoCampo from "../../assets/Boi da Faceira em Festa Noturna.png";
 import louceiras from "../../assets/louceiras.jpeg";
 import patrimonioMaterial from "../../assets/header_1280x560.png";
 const brincantesPhotos = Object.entries(boiPaiDoCampoImageUrls);
-
-const fogosaFamilyPhotos = import.meta.glob(
-  "../../imagens/Fogosa/*/*.{jpg,jpeg,JPG,png}",
-  { eager: true, import: "default" },
-);
 
 const repeatedPhotoNames = new Set([
   "Foto21",
@@ -56,26 +52,19 @@ const galleryEntries = [
         link: "/boi-pai-do-campo",
       };
     }),
-  ...Object.entries(fogosaFamilyPhotos)
-    .sort(naturalPhotoPathSort)
-    .map(([path, image], index) => {
-      const familyName = path
-        .split("/")
-        .slice(-2, -1)[0]
-        .replace(/^Familia\s+\d+\s+-\s*/i, "")
-        .trim();
-
-      return {
-        category: "Fogosa",
-        title: familyName,
-        type: "Fotografia",
-        meta: `Registro ${index + 1}`,
-        image,
-        imageAlt: `Fogosa - ${familyName}`,
-        caption: familyName,
-        link: "/fogosa",
-      };
-    }),
+  ...fogosaFamilies.flatMap((family) =>
+    family.images.map((image, index) => ({
+      category: "Fogosa",
+      familyId: family.id,
+      title: `${family.title} - Registro ${String(index + 1).padStart(2, "0")}`,
+      type: "Fotografia",
+      meta: `${family.id}-${index + 1}`,
+      image,
+      imageAlt: `${family.title} - Foto ${String(index + 1).padStart(2, "0")}`,
+      caption: family.title,
+      link: "/fogosa",
+    })),
+  ),
   { category: "Louceiras", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 05", image: louceiras, link: "/louceiras" },
   { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 01", image: patrimonioMaterial, link: "/patrimonio-material" },
   { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 04", image: patrimonioMaterial, link: "/patrimonio-material" },
@@ -137,6 +126,50 @@ export default function GalleryPage() {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   };
 
+  const renderGalleryCard = (entry, index) => (
+    <article
+      className="gallery-card"
+      key={`${entry.category}-${entry.meta}-${index}`}
+    >
+      <div className="gallery-card-top">
+        <span className="gallery-card-tag">
+          {entry.category === "Fogosa" ? entry.caption ?? entry.category : entry.category}
+        </span>
+      </div>
+
+      <div className="gallery-card-thumb">
+        <button
+          className="gallery-card-image-link"
+          type="button"
+          aria-label={`Abrir imagem: ${entry.title}`}
+          onClick={(event) => {
+            imageOpenerRef.current = event.currentTarget;
+            setSelectedImageIndex(index);
+          }}
+        >
+          <img
+            className={entry.imageClassName}
+            src={entry.image}
+            alt={entry.imageAlt ?? entry.title}
+          />
+        </button>
+      </div>
+
+      <div className="gallery-card-body">
+        <button
+          className="gallery-card-link"
+          type="button"
+          onClick={(event) => {
+            imageOpenerRef.current = event.currentTarget;
+            setSelectedImageIndex(index);
+          }}
+        >
+          Abrir / ampliar
+        </button>
+      </div>
+    </article>
+  );
+
   return (
     <div className="gallery-page">
       <Header />
@@ -172,94 +205,80 @@ export default function GalleryPage() {
           </div>
         </div>
 
-        <div className="gallery-grid">
-          {visibleEntries.map((entry, index) => (
-            <article
-              className="gallery-card"
-              key={`${entry.category}-${entry.meta}-${index}`}
-            >
-              <div className="gallery-card-top">
-                <span className="gallery-card-tag">
-                  {entry.category === "Fogosa" ? entry.caption ?? entry.category : entry.category}
-                </span>
-              </div>
-
-              <div className="gallery-card-thumb">
-                <button
-                  className="gallery-card-image-link"
-                  type="button"
-                  aria-label={`Abrir imagem: ${entry.title}`}
-                  onClick={(event) => {
-                    imageOpenerRef.current = event.currentTarget;
-                    setSelectedImageIndex((safePage - 1) * itemsPerPage + index);
-                  }}
+        {activeFilter === "Fogosa" ? (
+          <div className="gallery-family-sections">
+            {fogosaFamilies.map((family) => (
+              <section
+                className="gallery-family-section"
+                key={family.id}
+                aria-labelledby={`gallery-family-${family.id}`}
+              >
+                <h2
+                  className="gallery-family-heading"
+                  id={`gallery-family-${family.id}`}
                 >
-                  <img
-                    className={entry.imageClassName}
-                    src={entry.image}
-                    alt={entry.imageAlt ?? entry.title}
-                  />
-                </button>
-              </div>
-
-              <div className="gallery-card-body">
-                <button
-                  className="gallery-card-link"
-                  type="button"
-                  onClick={(event) => {
-                    imageOpenerRef.current = event.currentTarget;
-                    setSelectedImageIndex((safePage - 1) * itemsPerPage + index);
-                  }}
-                >
-                  Abrir / ampliar
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <nav className="gallery-pagination" aria-label="Paginação da galeria">
-          <button
-            type="button"
-            className="page-button page-button-prev"
-            aria-label="Página anterior"
-            onClick={() => handlePageChange(safePage - 1)}
-            disabled={safePage === 1}
-          >
-            ← Anterior
-          </button>
-
-          <div className="page-number-group">
-            {pageItems.map((item) =>
-              typeof item === "number" ? (
-                <button
-                  key={item}
-                  type="button"
-                  className={item === safePage ? "page-number active" : "page-number"}
-                  aria-label={`Ir para a página ${item}`}
-                  aria-current={item === safePage ? "page" : undefined}
-                  onClick={() => handlePageChange(item)}
-                >
-                  {item}
-                </button>
-              ) : (
-                <span key={item} className="page-ellipsis" aria-hidden="true">
-                  …
-                </span>
-              ),
+                  {family.title}
+                </h2>
+                <div className="gallery-grid">
+                  {filteredEntries.map((entry, index) => ({ entry, index }))
+                    .filter(({ entry }) => entry.familyId === family.id)
+                    .map(({ entry, index }) => renderGalleryCard(entry, index))}
+                </div>
+              </section>
+            ))}
+          </div>
+        ) : (
+          <div className="gallery-grid">
+            {visibleEntries.map((entry, index) =>
+              renderGalleryCard(entry, (safePage - 1) * itemsPerPage + index),
             )}
           </div>
+        )}
 
-          <button
-            type="button"
-            className="page-button page-button-next"
-            aria-label="Próxima página"
-            onClick={() => handlePageChange(safePage + 1)}
-            disabled={safePage === totalPages}
-          >
-            Próxima →
-          </button>
-        </nav>
+        {activeFilter !== "Fogosa" && (
+          <nav className="gallery-pagination" aria-label="Paginação da galeria">
+            <button
+              type="button"
+              className="page-button page-button-prev"
+              aria-label="Página anterior"
+              onClick={() => handlePageChange(safePage - 1)}
+              disabled={safePage === 1}
+            >
+              ← Anterior
+            </button>
+
+            <div className="page-number-group">
+              {pageItems.map((item) =>
+                typeof item === "number" ? (
+                  <button
+                    key={item}
+                    type="button"
+                    className={item === safePage ? "page-number active" : "page-number"}
+                    aria-label={`Ir para a página ${item}`}
+                    aria-current={item === safePage ? "page" : undefined}
+                    onClick={() => handlePageChange(item)}
+                  >
+                    {item}
+                  </button>
+                ) : (
+                  <span key={item} className="page-ellipsis" aria-hidden="true">
+                    …
+                  </span>
+                ),
+              )}
+            </div>
+
+            <button
+              type="button"
+              className="page-button page-button-next"
+              aria-label="Próxima página"
+              onClick={() => handlePageChange(safePage + 1)}
+              disabled={safePage === totalPages}
+            >
+              Próxima →
+            </button>
+          </nav>
+        )}
 
       </main>
 

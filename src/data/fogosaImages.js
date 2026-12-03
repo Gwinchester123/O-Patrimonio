@@ -1,0 +1,34 @@
+const cloudinaryBaseUrl =
+  "https://res.cloudinary.com/nmvcfqcp/image/upload";
+
+const fogosaFamilyDefinitions = [
+  {
+    id: "broaria-santo-antonio",
+    title: "Família 1 - Broaria Santo Antônio",
+    prefix: "Fogosa_SA_Foto",
+    count: 21,
+  },
+  {
+    id: "liduina-brauna",
+    title: "Família 2 - Liduína Braúna",
+    prefix: "Fogosa_LB_Foto",
+    count: 12,
+  },
+  {
+    id: "cesar-pereira",
+    title: "Família 3 - César Pereira",
+    prefix: "Fogosa_CP_Foto",
+    count: 10,
+  },
+];
+
+export const fogosaFamilies = fogosaFamilyDefinitions.map(
+  ({ count, ...family }) => ({
+    ...family,
+    images: Array.from(
+      { length: count },
+      (_, index) =>
+        `${cloudinaryBaseUrl}/${family.prefix}${String(index + 1).padStart(2, "0")}.jpg`,
+    ),
+  }),
+);

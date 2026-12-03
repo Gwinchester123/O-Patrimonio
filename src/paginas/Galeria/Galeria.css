@@ -103,6 +103,17 @@
   margin: 22px 0 28px;
 }
 
+.gallery-family-section + .gallery-family-section {
+  margin-top: 40px;
+}
+
+.gallery-family-heading {
+  margin: 0;
+  color: var(--brown);
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+}
+
 .gallery-card {
   padding: 14px 14px 12px;
   border: 1px solid rgba(77, 61, 47, 0.18);
