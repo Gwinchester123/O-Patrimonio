@@ -129,7 +129,7 @@ export default function GalleryPage() {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   };
 
-  const renderGalleryCard = (entry, index) => (
+  const renderGalleryCard = (entry, index, loadEagerly = false) => (
     <article
       className="gallery-card"
       key={`${entry.category}-${entry.meta}-${index}`}
@@ -154,6 +154,8 @@ export default function GalleryPage() {
             className={entry.imageClassName}
             src={entry.image}
             alt={entry.imageAlt ?? entry.title}
+            loading={loadEagerly ? "eager" : "lazy"}
+            decoding="async"
           />
         </button>
       </div>
@@ -225,7 +227,9 @@ export default function GalleryPage() {
                 <div className="gallery-grid">
                   {filteredEntries.map((entry, index) => ({ entry, index }))
                     .filter(({ entry }) => entry.familyId === family.id)
-                    .map(({ entry, index }) => renderGalleryCard(entry, index))}
+                    .map(({ entry, index }, familyIndex) =>
+                      renderGalleryCard(entry, index, familyIndex < 3),
+                    )}
                 </div>
               </section>
             ))}
@@ -233,7 +237,11 @@ export default function GalleryPage() {
         ) : (
           <div className="gallery-grid">
             {visibleEntries.map((entry, index) =>
-              renderGalleryCard(entry, (safePage - 1) * itemsPerPage + index),
+              renderGalleryCard(
+                entry,
+                (safePage - 1) * itemsPerPage + index,
+                index < 3,
+              ),
             )}
           </div>
         )}

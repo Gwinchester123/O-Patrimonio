@@ -49,6 +49,8 @@ export default function CharacterViewer({
                   src={image}
                   alt=""
                   aria-hidden="true"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  decoding="async"
                 />
               ) : (
                 <span className={imageClassName} aria-hidden="true" />

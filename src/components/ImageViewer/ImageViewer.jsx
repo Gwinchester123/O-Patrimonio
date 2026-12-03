@@ -91,6 +91,7 @@ export default function ImageViewer({
               className="image-viewer-image"
               src={selectedImage.src}
               alt={selectedImage.alt ?? ""}
+              decoding="async"
             />
             {selectedImage.caption && (
               <figcaption className="image-viewer-caption">

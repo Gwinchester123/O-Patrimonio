@@ -1,5 +1,5 @@
 const cloudinaryBaseUrl =
-  "https://res.cloudinary.com/nmvcfqcp/image/upload";
+  "https://res.cloudinary.com/nmvcfqcp/image/upload/f_auto,q_auto";
 
 const fogosaFamilyDefinitions = [
   {

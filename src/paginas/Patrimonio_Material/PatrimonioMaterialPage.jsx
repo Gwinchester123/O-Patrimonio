@@ -193,7 +193,12 @@ export default function PatrimonioMaterialPage() {
                       setSelectedImageIndex(index);
                     }}
                   >
-                    <img src={item.image} alt={item.name} />
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      loading="lazy"
+                      decoding="async"
+                    />
                     <span className="patrimonio-photo-label" aria-hidden="true">
                       <svg
                         viewBox="0 0 24 24"

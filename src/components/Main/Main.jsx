@@ -62,7 +62,7 @@ export default function Main() {
         </div>
 
         <div className="cards">
-          {manifestations.map((item) => (
+          {manifestations.map((item, index) => (
             <Link className="card" to={item.link} key={item.title}>
               <img
                 className={
@@ -74,6 +74,8 @@ export default function Main() {
                 }
                 src={item.image}
                 alt={item.title}
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding="async"
               />
 
               <div className="card-body">
