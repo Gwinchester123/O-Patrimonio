@@ -13,12 +13,11 @@ export default function Banner() {
         </span>
 
         <h1>
-          O{" "}
-          <em>Patrimônio</em>
+          O <em>Patrimônio</em>
         </h1>
 
         <p className="hero-subtitle">
-          Materiais e Imateriais de Limoeiro do Norte.
+          Material e Imaterial de Limoeiro do Norte.
         </p>
 
         <a className="button button-primary" href="#manifestacoes">

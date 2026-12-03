@@ -48,12 +48,11 @@ export default function Main() {
       <section className="manifestations section" id="manifestacoes">
         <div className="section-heading">
           <div>
-            <span className="eyebrow">MANIFESTAÇÕES CULTURAIS</span>
-
-            <h2>Histórias que vivem no território</h2>
+            <h2>Cultura, memória e identidade</h2>
 
             <p>
-              Conheça expressões culturais prioritárias reunidas pelo Limoeiro Conta.
+              Conheça as manifestações, tradições e referências que preservam a
+              história e a identidade de Limoeiro do Norte.
             </p>
           </div>
 
@@ -100,13 +99,15 @@ export default function Main() {
           </h2>
 
           <p>
-            O Patrimônio é um portal dedicado à valorização e divulgação da cultura de
-            Limoeiro do Norte, reunindo suas manifestações, histórias e tradições.
+            O Patrimônio é um portal dedicado à valorização e divulgação da
+            cultura de Limoeiro do Norte, reunindo suas manifestações, histórias
+            e tradições.
           </p>
 
           <p>
-            Desenvolvido como projeto acadêmico, busca criar um espaço digital acessível
-            para preservar e compartilhar a memória cultural do município.
+            Desenvolvido como projeto acadêmico, busca criar um espaço digital
+            acessível para preservar e compartilhar a memória cultural do
+            município.
           </p>
 
           <Link className="home-about-button" to="/sobre">
