@@ -5,6 +5,7 @@ import Footer from "../../components/Footer/Footer";
 import {
   boiPaiDoCampoImageUrls,
   boiPaiDoCampoThumbnailUrls,
+  boiPaiDoCampoViewerUrls,
 } from "../../data/boiPaiDoCampoImages";
 import { fogosaFamilies } from "../../data/fogosaImages";
 import "./Galeria.css";
@@ -51,6 +52,7 @@ const galleryEntries = [
         meta: `Brincante ${index + 1}`,
         image,
         thumbnail: boiPaiDoCampoThumbnailUrls[path],
+        viewerImage: boiPaiDoCampoViewerUrls[path],
         imageAlt: `Brincante do Boi: ${fileName}`,
         imageClassName: "gallery-card-boi-image",
         link: "/boi-pai-do-campo",
@@ -65,6 +67,7 @@ const galleryEntries = [
       meta: `${family.id}-${index + 1}`,
       image,
       thumbnail: family.thumbnails[index],
+      viewerImage: family.viewerImages[index],
       imageAlt: `${family.title} - Foto ${String(index + 1).padStart(2, "0")}`,
       caption: family.title,
       link: "/fogosa",
@@ -134,7 +137,12 @@ export default function GalleryPage() {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   };
 
-  const renderGalleryCard = (entry, index, loadEagerly = false) => (
+  const renderGalleryCard = (
+    entry,
+    index,
+    loadEagerly = false,
+    prioritize = false,
+  ) => (
     <article
       className="gallery-card"
       key={`${entry.category}-${entry.meta}-${index}`}
@@ -160,7 +168,8 @@ export default function GalleryPage() {
             src={entry.thumbnail ?? entry.image}
             alt={entry.imageAlt ?? entry.title}
             loading={loadEagerly ? "eager" : "lazy"}
-            decoding="async"
+            decoding={prioritize ? "sync" : "async"}
+            fetchPriority={prioritize ? "high" : "auto"}
           />
         </button>
       </div>
@@ -233,7 +242,12 @@ export default function GalleryPage() {
                   {filteredEntries.map((entry, index) => ({ entry, index }))
                     .filter(({ entry }) => entry.familyId === family.id)
                     .map(({ entry, index }, familyIndex) =>
-                      renderGalleryCard(entry, index, familyIndex < 3),
+                      renderGalleryCard(
+                        entry,
+                        index,
+                        familyIndex < 3,
+                        familyIndex === 0,
+                      ),
                     )}
                 </div>
               </section>
@@ -246,6 +260,7 @@ export default function GalleryPage() {
                 entry,
                 (safePage - 1) * itemsPerPage + index,
                 index < 3,
+                index === 0,
               ),
             )}
           </div>
@@ -298,7 +313,7 @@ export default function GalleryPage() {
 
       <ImageViewer
         images={filteredEntries.map((entry) => ({
-          src: entry.image,
+          src: entry.viewerImage ?? entry.image,
           alt: entry.imageAlt ?? entry.title,
           caption: entry.caption,
         }))}

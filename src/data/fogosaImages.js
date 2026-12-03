@@ -1,7 +1,9 @@
 const cloudinaryBaseUrl =
   "https://res.cloudinary.com/nmvcfqcp/image/upload/f_auto,q_auto";
 const cloudinaryThumbnailBaseUrl =
-  "https://res.cloudinary.com/nmvcfqcp/image/upload/w_640,c_limit,f_auto";
+  "https://res.cloudinary.com/nmvcfqcp/image/upload/w_480,c_limit,f_auto";
+const cloudinaryViewerBaseUrl =
+  "https://res.cloudinary.com/nmvcfqcp/image/upload/w_1600,c_limit,f_auto";
 
 const fogosaFamilyDefinitions = [
   {
@@ -34,6 +36,10 @@ export const fogosaFamilies = fogosaFamilyDefinitions.map(
     thumbnails: Array.from({ length: count }, (_, index) => {
       const fileName = `${family.prefix}${String(index + 1).padStart(2, "0")}.jpg`;
       return `${cloudinaryThumbnailBaseUrl}/${fileName}`;
+    }),
+    viewerImages: Array.from({ length: count }, (_, index) => {
+      const fileName = `${family.prefix}${String(index + 1).padStart(2, "0")}.jpg`;
+      return `${cloudinaryViewerBaseUrl}/${fileName}`;
     }),
   }),
 );
