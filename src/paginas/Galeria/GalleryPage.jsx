@@ -8,11 +8,15 @@ import {
   boiPaiDoCampoViewerUrls,
 } from "../../data/boiPaiDoCampoImages";
 import { fogosaFamilies } from "../../data/fogosaImages";
+import { louceirasFamilies } from "../../data/louceirasImages";
 import "./Galeria.css";
 import boiPaiDoCampo from "../../assets/Boi da Faceira em Festa Noturna.png";
-import louceiras from "../../assets/louceiras.jpeg";
 import patrimonioMaterial from "../../assets/header_1280x560.png";
 const brincantesPhotos = Object.entries(boiPaiDoCampoImageUrls);
+const familiesByCategory = {
+  Fogosa: fogosaFamilies,
+  Louceiras: louceirasFamilies,
+};
 
 const repeatedPhotoNames = new Set([
   "Foto21",
@@ -73,14 +77,25 @@ const galleryEntries = [
       link: "/fogosa",
     })),
   ),
-  { category: "Louceiras", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 05", image: louceiras, link: "/louceiras" },
+  ...louceirasFamilies.flatMap((family) =>
+    family.images.map((image, index) => ({
+      category: "Louceiras",
+      familyId: family.id,
+      title: `${family.title} - Registro ${String(index + 1).padStart(2, "0")}`,
+      type: "Fotografia",
+      meta: `${family.id}-${index + 1}`,
+      image,
+      thumbnail: family.thumbnails[index],
+      viewerImage: family.viewerImages[index],
+      imageAlt: `${family.title} - Foto ${String(index + 1).padStart(2, "0")}`,
+      caption: family.title,
+      link: "/louceiras",
+    })),
+  ),
   { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 01", image: patrimonioMaterial, link: "/patrimonio-material" },
   { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 04", image: patrimonioMaterial, link: "/patrimonio-material" },
   { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 05", image: patrimonioMaterial, link: "/patrimonio-material" },
-  { category: "Louceiras", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 01", image: louceiras, link: "/louceiras" },
   { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 06", image: patrimonioMaterial, link: "/patrimonio-material" },
-  { category: "Louceiras", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 02", image: louceiras, link: "/louceiras" },
-  { category: "Louceiras", title: "Registro fotográfico da manifestação", type: "Fotografia", meta: "Registro 04", image: louceiras, link: "/louceiras" },
 ];
 
 export default function GalleryPage() {
@@ -94,12 +109,13 @@ export default function GalleryPage() {
     activeFilter === "Todos"
       ? galleryEntries
       : galleryEntries.filter((entry) => entry.category === activeFilter);
+  const activeFamilies = familiesByCategory[activeFilter];
   const selectedEntry =
     selectedImageIndex === null ? null : filteredEntries[selectedImageIndex];
 
   const totalPages =
-    activeFilter === "Fogosa"
-      ? fogosaFamilies.length
+    activeFamilies
+      ? activeFamilies.length
       : Math.max(1, Math.ceil(filteredEntries.length / itemsPerPage));
   const safePage = Math.min(currentPage, totalPages);
   const visibleEntries = filteredEntries.slice((safePage - 1) * itemsPerPage, safePage * itemsPerPage);
@@ -149,7 +165,7 @@ export default function GalleryPage() {
     >
       <div className="gallery-card-top">
         <span className="gallery-card-tag">
-          {entry.category === "Fogosa" ? entry.caption ?? entry.category : entry.category}
+          {entry.familyId ? entry.caption ?? entry.category : entry.category}
         </span>
       </div>
 
@@ -224,9 +240,9 @@ export default function GalleryPage() {
           </div>
         </div>
 
-        {activeFilter === "Fogosa" ? (
+        {activeFamilies ? (
           <div className="gallery-family-sections">
-            {fogosaFamilies.slice(safePage - 1, safePage).map((family) => (
+            {activeFamilies.slice(safePage - 1, safePage).map((family) => (
               <section
                 className="gallery-family-section"
                 key={family.id}
