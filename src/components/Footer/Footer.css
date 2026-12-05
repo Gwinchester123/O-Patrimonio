@@ -1,8 +1,8 @@
 .footer {
   position: relative;
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 45px;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 45px);
   padding: 30px 6% 45px;
   background: var(--brown-dark);
   color: #d7c8b4;
@@ -30,6 +30,29 @@
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.4px;
+}
+
+.footer-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-navigation nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+
+.footer-navigation a {
+  color: #d7c8b4;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.footer-navigation a:hover,
+.footer-navigation a:focus-visible {
+  color: #e39a4c;
 }
 
 .footer-bottom {
@@ -97,6 +120,12 @@
     flex-direction: column;
     align-items: flex-start;
     flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .footer-navigation nav {
+    flex-direction: column;
+    align-items: flex-start;
     gap: 10px;
   }
 }

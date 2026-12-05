@@ -6,113 +6,109 @@ import fogosaCover from "../../assets/optimized/fogosa-cover.jpg";
 import { fogosaFamilies } from "../../data/fogosaImages";
 import "./Fogosa.css";
 
-const characteristics = [
+const families = [
   {
-    number: "01",
-    title: "Encontro comunitário",
-    description:
-      "Práticas, histórias e memórias que fortalecem os registros, relatos e referências do acervo.",
+    title: "Família Broaria Santo Antônio",
+    image: fogosaFamilies[0].images[9],
+    thumbnail: fogosaFamilies[0].thumbnails[9],
   },
   {
-    number: "02",
-    title: "Memória viva",
-    description:
-      "Uma tradição que segue sendo lembrada e compartilhada por registros, relatos e referências do acervo.",
+    title: "Família Liduína Braúna",
+    image: fogosaFamilies[1].images[0],
+    thumbnail: fogosaFamilies[1].thumbnails[0],
   },
   {
-    number: "03",
-    title: "Patrimônio cultural",
-    description:
-      "Uma expressão local que ajuda a preservar histórias, registros e referências da comunidade.",
+    title: "Família César Pereira",
+    image: fogosaFamilies[2].images[6],
+    thumbnail: fogosaFamilies[2].thumbnails[6],
   },
-];
-
-const people = [
-  { title: "Família Broaria Santo Antônio", image: fogosaFamilies[0].images[9] },
-  { title: "Família Lidiona Brauna", image: fogosaFamilies[1].images[0] },
-  { title: "Família Cesar Pereira", image: fogosaFamilies[2].images[6] },
 ];
 
 export default function FogosaPage() {
   return (
-    <div className="louceiras-page">
+    <div className="manifestation-page">
       <Header />
 
-      <main id="main-content" className="louceiras-shell" tabIndex={-1}>
-        <div className="louceiras-breadcrumb">
+      <main id="main-content" className="manifestation-shell" tabIndex={-1}>
+        <div className="manifestation-topline">
           <Link to="/">Início</Link>
-          <span aria-hidden="true">/</span>
+          <span className="manifestation-slash" aria-hidden="true">
+            /
+          </span>
           <Link to="/#manifestacoes">Manifestações</Link>
-          <span aria-hidden="true">/</span>
+          <span className="manifestation-slash" aria-hidden="true">
+            /
+          </span>
           <span aria-current="page">Fogosa</span>
         </div>
 
-        <section className="louceiras-intro">
-          <div>
-            <span className="louceiras-kicker">Manifestação cultural</span>
-            <h1>Fogosa</h1>
+        <section
+          className="boi-hero boi-content-container"
+          style={{ backgroundImage: `url("${fogosaCover}")` }}
+          aria-labelledby="fogosa-page-title"
+        >
+          <div className="boi-hero-content">
+            <span className="manifestation-kicker">Manifestação cultural</span>
+            <h1 id="fogosa-page-title">Fogosa</h1>
+            <p>
+              Uma expressão cultural que mantém vivas as histórias e memórias
+              das comunidades do território.
+            </p>
           </div>
         </section>
 
-        <figure className="louceiras-hero">
-          <img src={fogosaCover} alt="Registro da manifestação cultural Fogosa" />
-        </figure>
-
-        <section className="louceiras-history">
-          <div className="louceiras-copy">
-            <span className="louceiras-kicker">Contexto</span>
+        <section className="manifestation-row boi-content-container">
+          <div className="boi-history-image">
+            <img src={fogosaCover} alt="Registro da manifestação cultural Fogosa" />
+          </div>
+          <div className="manifestation-copy">
             <h2>História e origem</h2>
             <p>
               A Fogosa é uma expressão cultural marcada pela memória coletiva,
-              pelos registros de vida e pela força dos símbolos que acompanham as
-              comunidades do território.
+              pelos registros de vida e pela força dos símbolos que acompanham
+              as comunidades do território.
             </p>
             <p>
               Sua presença materializa narrativas, experiências e tradições que
-              contribuem para a preservação da identidade cultural local, reunindo
-              histórias e experiências que continuam vivas na memória do povo.
+              contribuem para a preservação da identidade cultural local,
+              reunindo histórias e experiências que continuam vivas na memória
+              do povo.
             </p>
-          </div>
-
-        </section>
-
-        <section className="louceiras-section">
-          <div className="louceiras-section-heading">
-            <span className="louceiras-kicker">Leitura cultural</span>
-            <h2>Características e importância</h2>
-            <p>
-              Aspectos gerais que ajudam a organizar a pesquisa e os registros mais
-              relevantes de explorar.
-            </p>
-          </div>
-
-          <div className="louceiras-characteristics">
-            {characteristics.map((item) => (
-              <article className="louceiras-characteristic" key={item.number}>
-                <span>{item.number}</span>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </article>
-            ))}
           </div>
         </section>
 
-        <section className="louceiras-section">
-          <div className="louceiras-section-heading louceiras-people-heading">
-            <div>
-              <span className="louceiras-kicker">Pessoas e memórias</span>
-              <h2>Famílias Relacionadas</h2>
-            </div>
-          </div>
-
+        <section className="manifestation-section manifestation-characters boi-content-container">
+          <h2>Famílias Relacionadas</h2>
           <CharacterViewer
-            characters={people}
-            gridClassName="louceiras-people"
-            cardClassName="louceiras-person"
-            imageClassName="louceiras-person-avatar"
+            characters={families}
+            gridClassName="manifestation-person-grid fogosa-family-grid"
+            cardClassName="manifestation-person-card"
+            imageClassName="manifestation-person-figure"
+            titleTag="strong"
           />
         </section>
 
+        <section
+          className="boi-gallery-feature boi-content-container"
+          aria-labelledby="fogosa-gallery-title"
+        >
+          <div className="boi-gallery-copy">
+            <span className="manifestation-kicker">Registros fotográficos</span>
+            <h2 id="fogosa-gallery-title">A Fogosa em imagens</h2>
+            <p>
+              Explore os registros da Fogosa reunidos na galeria do projeto.
+            </p>
+            <Link className="boi-gallery-link" to="/galeria">
+              Explorar galeria <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </section>
+
+        <div className="manifestation-actions boi-content-container">
+          <Link className="button button-primary" to="/">
+            Voltar para a home
+          </Link>
+        </div>
       </main>
 
       <Footer />

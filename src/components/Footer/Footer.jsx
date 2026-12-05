@@ -13,6 +13,17 @@ export default function Footer() {
         </p>
       </div>
 
+      <div className="footer-navigation">
+        <span className="footer-title">MENU</span>
+        <nav aria-label="Navegação do rodapé">
+          <Link to="/">Início</Link>
+          <Link to="/#manifestacoes">Manifestações</Link>
+          <Link to="/galeria">Galeria</Link>
+          <Link to="/acervo">Acervo</Link>
+          <Link to="/sobre">Sobre</Link>
+        </nav>
+      </div>
+
       <div className="footer-contact">
         <span className="footer-title">CONTATO</span>
 

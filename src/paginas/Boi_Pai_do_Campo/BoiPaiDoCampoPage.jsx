@@ -69,7 +69,7 @@ export default function BoiPaiDoCampoPage() {
           <div className="boi-history-image">
             <img src={mestreChico} alt="Mestre Chico, do Boi Pai do Campo" />
           </div>
-          <div className="manifestation-copy">
+          <div className="manifestation-copy boi-history-copy">
             <h2>História e origem</h2>
             <p>
               O Boi Pai do Campo surgiu em 1980, na comunidade de Faceira, a

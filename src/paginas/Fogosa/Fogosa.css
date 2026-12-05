@@ -1,1 +1,5 @@
 @import "../Louceiras/Louceiras.css";
+
+.fogosa-family-grid .manifestation-person-card:nth-child(2) .manifestation-person-figure {
+  object-position: center 25%;
+}

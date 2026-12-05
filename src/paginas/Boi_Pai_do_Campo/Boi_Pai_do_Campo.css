@@ -174,6 +174,7 @@
 
 .manifestation-copy {
   display: grid;
+  align-content: start;
   gap: 0;
   min-width: 0;
 }
@@ -205,8 +206,13 @@
   margin: 0;
   text-align: justify;
   text-justify: inter-word;
-  font-size: 0.96rem;
+  font-size: 1.05rem;
   line-height: 1.72;
+}
+
+.boi-history-copy p {
+  font-size: clamp(1.05rem, 1.35vw, 1.375rem);
+  line-height: 1.55;
 }
 
 .manifestation-copy p + p {
@@ -597,9 +603,6 @@
     letter-spacing: 1.2px;
   }
 
-  .manifestation-copy p {
-    text-align: left;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .manifestation-topline a,
