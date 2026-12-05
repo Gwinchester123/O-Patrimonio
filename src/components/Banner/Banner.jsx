@@ -1,5 +1,5 @@
 import "./Banner.css";
-import bannerImage from "../../assets/optimized/patrimonio-cover.jpg";
+import bannerImage from "../../assets/optimized/home-banner.jpg";
 
 export default function Banner() {
   return (

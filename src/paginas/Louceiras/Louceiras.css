@@ -1,5 +1,49 @@
 @import "../Boi_Pai_do_Campo/Boi_Pai_do_Campo.css";
 
-.louceiras-family-grid .manifestation-person-card:nth-child(2) .manifestation-person-figure {
-  object-position: center 25%;
+.louceiras-family-row {
+  display: block;
+}
+
+.louceiras-family-copy {
+  display: block;
+}
+
+.louceiras-family-photo {
+  display: block;
+  float: left;
+  width: min(42%, 400px);
+  min-width: 0;
+  overflow: hidden;
+  margin: 0 clamp(20px, 3vw, 40px) 18px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: #e9d8c1;
+  color: inherit;
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.louceiras-family-photo:focus-visible {
+  outline: 3px solid var(--orange-dark);
+  outline-offset: 3px;
+}
+
+.louceiras-family-photo-right {
+  float: right;
+  margin: 0 0 18px clamp(20px, 3vw, 40px);
+}
+
+.louceiras-family-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 700px) {
+  .louceiras-family-photo {
+    float: none;
+    width: min(100%, 520px);
+    margin: 0 auto 24px;
+  }
 }

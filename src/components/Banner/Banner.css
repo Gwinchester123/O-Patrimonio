@@ -89,7 +89,7 @@
   }
 
   .hero-background {
-    object-fit: contain;
+    object-fit: cover;
   }
 
   .hero-content {

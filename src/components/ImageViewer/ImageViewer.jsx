@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import "./ImageViewer.css";
 
 export default function ImageViewer({
@@ -54,7 +55,7 @@ export default function ImageViewer({
 
   if (!isOpen) return null;
 
-  return (
+  return createPortal(
     <div
       className="image-viewer"
       role="dialog"
@@ -115,6 +116,7 @@ export default function ImageViewer({
       >
         ›
       </button>
-    </div>
+    </div>,
+    document.body,
   );
 }

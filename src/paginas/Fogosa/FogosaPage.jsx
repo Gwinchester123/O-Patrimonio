@@ -57,22 +57,65 @@ export default function FogosaPage() {
           </div>
         </section>
 
-        <section className="manifestation-row boi-content-container">
-          <div className="boi-history-image">
-            <img src={fogosaCover} alt="Registro da manifestação cultural Fogosa" />
-          </div>
-          <div className="manifestation-copy">
+        <section className="manifestation-row fogosa-history-row boi-content-container">
+          <div className="manifestation-copy fogosa-history-copy">
+            <div className="boi-history-image fogosa-history-image">
+              <img
+                src={fogosaCover}
+                alt="Registro da manifestação cultural Fogosa"
+              />
+            </div>
             <h2>História e origem</h2>
             <p>
-              A Fogosa é uma expressão cultural marcada pela memória coletiva,
-              pelos registros de vida e pela força dos símbolos que acompanham
-              as comunidades do território.
+              A fogosa é um doce feito com farinha de mandioca, açúcar e leite
+              de coco, podendo levar também coco, conforme a receita.
+              Tradicional de Limoeiro do Norte, integra a cultura alimentar da
+              cidade e está especialmente presente nas festas de Santa Luzia,
+              Natal e Ano Novo e no período junino.
             </p>
             <p>
-              Sua presença materializa narrativas, experiências e tradições que
-              contribuem para a preservação da identidade cultural local,
-              reunindo histórias e experiências que continuam vivas na memória
-              do povo.
+              Na rua do Mercado Central, conhecido como mercado das frutas, por
+              trás do mercado da carne, famílias tradicionais de Limoeiro do
+              Norte produziam e vendiam broas e fogosas no dia da virada do ano,
+              mantendo um costume ligado às celebrações de fim de ano.
+            </p>
+            <p>
+              O doce também é muito consumido nos meses de junho e julho,
+              durante os festejos de São João. No município, há famílias
+              produtoras que concentram a fabricação de broas e fogosas nessas
+              épocas. Além dessa produção sazonal, existem fábricas que
+              produzem durante todo o ano, permitindo que a fogosa também seja
+              encontrada em supermercados.
+            </p>
+            <p>
+              Os primeiros registros de fabricação da fogosa em Limoeiro do
+              Norte remontam a aproximadamente 1930, com uma família da
+              comunidade da Ilha. Além dessa comunidade, a produção também está
+              presente na Cidade Alta, no Córrego de Areia e na Boa Fé,
+              localidades distantes entre si. Essa distribuição demonstra a
+              descentralização da produção e a presença da fogosa em diferentes
+              espaços do município.
+            </p>
+            <p>
+              Com o intuito de resgatar e valorizar a tradição das feiras de
+              broas e fogosas realizadas no período de fim de ano, a Secretaria
+              de Cultura e Turismo de Limoeiro do Norte (Secult) promoveu, em
+              2025, a primeira Festa da Fogosa. O evento reuniu famílias
+              produtoras e fabricantes na praça da cidade, com uma ampla
+              estrutura de feira, conferindo maior destaque e visibilidade a
+              essa tradição local. As produções audiovisuais também
+              contribuíram para ampliar seu alcance, aproximando jovens e
+              adolescentes que ainda não conheciam, embora fizesse parte da
+              história do próprio município.
+            </p>
+            <p>
+              A primeira edição contou com 20 barracas ocupadas e foi realizada
+              em um único dia. Para 2026, a proposta da segunda edição já reúne
+              mais de 20 inscrições de produtores caseiros e fabricantes. Esse
+              crescimento revela que a tradição da broa e da fogosa é ainda
+              mais ampla do que se imaginava, fortalecendo o sentimento de
+              pertencimento e o reconhecimento da riqueza cultural de Limoeiro
+              do Norte.
             </p>
           </div>
         </section>
