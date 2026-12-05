@@ -494,6 +494,10 @@
     padding: 12px 0 48px;
   }
 
+  .manifestation-topline {
+    padding-inline: clamp(16px, 5vw, 20px);
+  }
+
   .boi-hero {
     min-height: 320px;
     margin: 0 auto 20px;
