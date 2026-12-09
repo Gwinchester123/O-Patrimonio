@@ -1,5 +1,18 @@
 @import "../Boi_Pai_do_Campo/Boi_Pai_do_Campo.css";
 
+.louceiras-hero {
+  background-position: center 20%;
+  background-size: 94% auto;
+}
+
+.louceiras-history-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.louceiras-history-row .manifestation-copy {
+  max-width: 900px;
+}
+
 .louceiras-family-row {
   display: block;
 }
@@ -41,6 +54,11 @@
 }
 
 @media (max-width: 700px) {
+  .louceiras-hero {
+    background-position: 58% 30%;
+    background-size: auto 94%;
+  }
+
   .louceiras-family-photo {
     float: none;
     width: min(100%, 520px);

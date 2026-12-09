@@ -6,6 +6,8 @@ import fogosaCover from "../../assets/optimized/fogosa-cover.jpg";
 import { fogosaFamilies } from "../../data/fogosaImages";
 import "./Fogosa.css";
 
+const fogosaHistoryImage = fogosaFamilies[1].images[0];
+
 const families = [
   {
     title: "Família Broaria Santo Antônio",
@@ -14,7 +16,7 @@ const families = [
   },
   {
     title: "Família Liduína Braúna",
-    image: fogosaFamilies[1].images[0],
+    image: fogosaHistoryImage,
     thumbnail: fogosaFamilies[1].thumbnails[0],
   },
   {
@@ -58,13 +60,10 @@ export default function FogosaPage() {
         </section>
 
         <section className="manifestation-row fogosa-history-row boi-content-container">
+          <div className="boi-history-image fogosa-history-image">
+            <img src={fogosaHistoryImage} alt="Artesã preparando fogosas" />
+          </div>
           <div className="manifestation-copy fogosa-history-copy">
-            <div className="boi-history-image fogosa-history-image">
-              <img
-                src={fogosaCover}
-                alt="Registro da manifestação cultural Fogosa"
-              />
-            </div>
             <h2>História e origem</h2>
             <p>
               A fogosa é um doce feito com farinha de mandioca, açúcar e leite

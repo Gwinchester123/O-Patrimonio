@@ -43,7 +43,7 @@ export default function LouceirasPage() {
         </div>
 
         <section
-          className="boi-hero boi-content-container"
+          className="boi-hero boi-content-container louceiras-hero"
           style={{ backgroundImage: `url("${louceirasCover}")` }}
           aria-labelledby="louceiras-page-title"
         >
@@ -57,10 +57,7 @@ export default function LouceirasPage() {
           </div>
         </section>
 
-        <section className="manifestation-row boi-content-container">
-          <div className="boi-history-image">
-            <img src={louceirasCover} alt="Louceiras de Limoeiro do Norte" />
-          </div>
+        <section className="manifestation-row louceiras-history-row boi-content-container">
           <div className="manifestation-copy">
             <h2>História e origem</h2>
             <p>
