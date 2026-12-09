@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import "./SobrePage.css";
-import bannerImage from "../../assets/optimized/patrimonio-cover.jpg";
+import bannerImage from "../../assets/header_1280x560.png";
 
 export default function SobrePage() {
   return (
@@ -11,15 +11,20 @@ export default function SobrePage() {
 
       <main id="main-content" className="about-shell" tabIndex={-1}>
         <nav className="about-breadcrumb" aria-label="Navegação estrutural">
-          <Link to="/">Início</Link>
-          <span aria-hidden="true">›</span>
-          <span aria-current="page">Sobre</span>
+          <div className="about-breadcrumb-links">
+            <Link to="/">Início</Link>
+            <span aria-hidden="true">›</span>
+            <span aria-current="page">Sobre</span>
+          </div>
+          <span className="about-breadcrumb-location">
+            O Patrimônio · Limoeiro do Norte, Ceará
+          </span>
         </nav>
 
         <section className="about-hero" aria-labelledby="about-title">
           <div className="about-hero-copy">
+            <span className="about-kicker">O Portal</span>
             <h1 id="about-title">Sobre</h1>
-            <span className="about-title-accent" aria-hidden="true"></span>
             <p>
               O Patrimônio é um portal cultural que reúne registros, histórias e
               expressões da identidade de Limoeiro do Norte, contribuindo para

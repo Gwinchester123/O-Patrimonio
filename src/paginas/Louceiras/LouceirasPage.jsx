@@ -57,19 +57,6 @@ export default function LouceirasPage() {
           </div>
         </section>
 
-        <section className="manifestation-row louceiras-history-row boi-content-container">
-          <div className="manifestation-copy">
-            <h2>História e origem</h2>
-            <p>
-              Em Córrego de Areia, a produção de louças de barro é mantida viva
-              por famílias que aprenderam o ofício com seus pais e transmitem
-              seus conhecimentos entre gerações. O trabalho das artesãs reúne
-              tradição, identidade cultural e uma importante fonte de renda
-              para a comunidade.
-            </p>
-          </div>
-        </section>
-
         <section
           className="manifestation-row louceiras-family-row boi-content-container"
           aria-labelledby="familia-pequeno-title"

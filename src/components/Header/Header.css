@@ -18,7 +18,7 @@
 .brand img {
   display: block;
   width: auto;
-  height: 56px;
+  height: 60px;
   object-fit: contain;
 }
 
@@ -131,6 +131,6 @@
   }
 
   .brand img {
-    height: 50px;
+    height: 54px;
   }
 }

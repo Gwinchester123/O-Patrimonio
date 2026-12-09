@@ -5,14 +5,6 @@
   background-size: 94% auto;
 }
 
-.louceiras-history-row {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.louceiras-history-row .manifestation-copy {
-  max-width: 900px;
-}
-
 .louceiras-family-row {
   display: block;
 }
