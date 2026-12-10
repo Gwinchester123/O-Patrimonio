@@ -1,19 +1,26 @@
 @import "../Louceiras/Louceiras.css";
 
 .manifestation-row.fogosa-history-row {
-  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
-  gap: clamp(24px, 3vw, 40px);
-  align-items: center;
+  display: flow-root;
 }
 
-.fogosa-history-copy p {
-  text-align: justify;
+.manifestation-row.fogosa-history-row .fogosa-history-copy p {
+  text-align: left;
+}
+
+.manifestation-row.fogosa-history-row .fogosa-history-copy {
+  display: block;
+}
+
+.manifestation-row.fogosa-history-row .fogosa-history-copy h2 {
+  margin-bottom: 14px;
 }
 
 .boi-history-image.fogosa-history-image {
-  width: min(100%, 400px);
+  float: left;
+  width: min(38%, 400px);
   height: auto;
-  margin: 0;
+  margin: 0 clamp(20px, 3vw, 40px) 18px 0;
 }
 
 .boi-history-image.fogosa-history-image img {
@@ -25,20 +32,9 @@
 }
 
 @media (max-width: 700px) {
-  .manifestation-row.fogosa-history-row {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-
   .boi-history-image.fogosa-history-image {
+    float: none;
     width: min(100%, 520px);
-    margin: 0 auto;
-  }
-}
-
-@media (min-width: 701px) and (max-width: 900px) {
-  .manifestation-row.fogosa-history-row {
-    grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
-    gap: 24px;
+    margin: 0 auto 24px;
   }
 }

@@ -183,9 +183,9 @@ export default function PatrimonioMaterialPage() {
   }, [activeHistory]);
 
   return (
-    <div className="louceiras-page patrimonio-material-page">
+    <div className="manifestation-page patrimonio-material-page">
       <Header />
-      <main id="main-content" className="louceiras-shell" tabIndex={-1}>
+      <main id="main-content" className="manifestation-shell" tabIndex={-1}>
         <div className="manifestation-topline">
           <Link to="/">Início</Link>
           <span className="manifestation-slash" aria-hidden="true">

@@ -60,10 +60,10 @@ export default function FogosaPage() {
         </section>
 
         <section className="manifestation-row fogosa-history-row boi-content-container">
-          <div className="boi-history-image fogosa-history-image">
-            <img src={fogosaHistoryImage} alt="Artesã preparando fogosas" />
-          </div>
           <div className="manifestation-copy fogosa-history-copy">
+            <div className="boi-history-image fogosa-history-image">
+              <img src={fogosaHistoryImage} alt="Artesã preparando fogosas" />
+            </div>
             <h2>História e origem</h2>
             <p>
               A fogosa é um doce feito com farinha de mandioca, açúcar e leite

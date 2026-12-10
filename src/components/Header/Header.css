@@ -91,6 +91,15 @@
     min-height: 64px;
   }
 
+  .brand {
+    height: 60px;
+  }
+
+  .brand img {
+    width: 48px;
+    height: 48px;
+  }
+
   .topbar nav {
     position: absolute;
     top: 100%;
@@ -130,6 +139,7 @@
   }
 
   .brand img {
-    height: 50px;
+    width: 44px;
+    height: 44px;
   }
 }
