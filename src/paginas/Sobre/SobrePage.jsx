@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import "./SobrePage.css";
-import bannerImage from "../../assets/header_1280x560.png";
+import bannerImage from "../../assets/optimized/Placa_Entrada_LN.jpg";
 
 export default function SobrePage() {
   return (
@@ -35,7 +35,7 @@ export default function SobrePage() {
           <figure className="about-hero-visual">
             <img
               src={bannerImage}
-              alt="Ilustração de uma praça com igreja e palmeiras ao entardecer"
+              alt="Placa de entrada de Limoeiro do Norte"
             />
           </figure>
         </section>

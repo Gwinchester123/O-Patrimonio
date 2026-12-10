@@ -63,6 +63,49 @@
   line-height: 1.9;
 }
 
+.acervo-links {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 24px;
+}
+
+.acervo-link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1px solid #e0d3bc;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.58);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.acervo-link:hover,
+.acervo-link:focus-visible {
+  border-color: var(--orange);
+  box-shadow: 0 6px 18px rgba(39, 28, 18, 0.08);
+  transform: translateY(-2px);
+}
+
+.acervo-link-title {
+  color: var(--brown);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.acervo-link-source {
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 @media (max-width: 800px) {
   .acervo-list {
     padding-left: 18px;

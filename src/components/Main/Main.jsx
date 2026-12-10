@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import boiPaiDoCampo from "../../assets/optimized/boi-pai-do-campo-cover.jpg";
 import fogosaCover from "../../assets/optimized/fogosa-cover.jpg";
 import louceirasCover from "../../assets/optimized/louceiras-cover.jpg";
-import patrimonioMaterial from "../../assets/optimized/patrimonio-cover.jpg";
+import patrimonioMaterial from "../../assets/optimized/foto_card_patrimonio_material.jpg";
 
 const manifestations = [
   {
@@ -11,28 +11,28 @@ const manifestations = [
     image: boiPaiDoCampo,
     link: "/boi-pai-do-campo",
     description:
-      "Memórias, personagens e registros de uma manifestação da cultura local.",
+      "Personagens, tramas e memórias dessa tradição local.",
   },
   {
     title: "Louceiras",
     image: louceirasCover,
     link: "/louceiras",
     description:
-      "Saberes manuais, histórias de vida e vínculos com o território.",
+      "Saberes transmitidos entre gerações e histórias de vida.",
   },
   {
     title: "Fogosa",
     image: fogosaCover,
     link: "/fogosa",
     description:
-      "Relatos, imagens e registros reunidos para preservar sua memória.",
+      "Preparo feito por famílias e registros que preservam esse sabor tradicional.",
   },
   {
     title: "Patrimônio Material",
     image: patrimonioMaterial,
     link: "/patrimonio-material",
     description:
-      "Lugares, construções e referências materiais que compõem a memória do território.",
+      "Prédios antigos que atravessam a história da cidade e compõem a paisagem local.",
   },
 ];
 
@@ -55,10 +55,6 @@ export default function Main() {
               história e a identidade de Limoeiro do Norte.
             </p>
           </div>
-
-          <a className="small-link" href="#galeria">
-            Ver todas <Arrow />
-          </a>
         </div>
 
         <div className="cards">
@@ -120,7 +116,6 @@ export default function Main() {
       </section>
 
       <section className="gallery-cta section" id="galeria">
-        <span className="eyebrow">GALERIA E ACERVO</span>
 
         <h2>Explore o acervo e a galeria</h2>
 

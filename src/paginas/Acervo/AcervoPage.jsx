@@ -31,6 +31,34 @@ export default function AcervoPage() {
             <li>Patrimônio cultural do território</li>
           </ul>
 
+          <section className="acervo-links" aria-label="Conteúdos externos do acervo">
+            <a
+              className="acervo-link"
+              href="https://www.limoeirodonorte.ce.gov.br/informa/1419;FESTA"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="acervo-link-title">Festa</span>
+              <span className="acervo-link-source">
+                Fonte: Prefeitura Municipal de Limoeiro do Norte.
+              </span>
+            </a>
+
+            <a
+              className="acervo-link"
+              href="https://www.al.ce.gov.br/noticias/54609-louceiras-de-limoeiro-do-norte-protagonizam-o-sexto-episodio-da-serie-ceara-raiz"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="acervo-link-title">
+                Louceiras de Limoeiro do Norte protagonizam o sexto episódio da série Ceará Raiz
+              </span>
+              <span className="acervo-link-source">
+                Fonte: Assembleia Legislativa do Estado do Ceará.
+              </span>
+            </a>
+          </section>
+
           <Link className="button button-primary" to="/">
             Voltar para a home
           </Link>
