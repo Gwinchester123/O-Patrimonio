@@ -140,7 +140,7 @@ export default function FogosaPage() {
             <p>
               Explore os registros da Fogosa reunidos na galeria do projeto.
             </p>
-            <Link className="boi-gallery-link" to="/galeria">
+            <Link className="boi-gallery-link" to="/galeria?categoria=fogosa">
               Explorar galeria <span aria-hidden="true">→</span>
             </Link>
           </div>

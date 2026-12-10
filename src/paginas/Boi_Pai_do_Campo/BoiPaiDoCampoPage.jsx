@@ -7,7 +7,6 @@ import boiPaiDoCampoCapa from "../../assets/optimized/boi-pai-do-campo-cover.jpg
 
 import mestreChico from "../../assets/optimized/mestre-chico.jpg";
 import nossoBoi from "../../assets/optimized/nosso-boi.jpg";
-import doutorBoi from "../../assets/optimized/dr-do-boi.jpg";
 
 import mestreChicoCard from "../../imagens/Boi_Pai_do_Campo/Personagens Relacionados/Card_MestreChico.png";
 import doutorBoiCatirinaCard from "../../imagens/Boi_Pai_do_Campo/Personagens Relacionados/Dr do Boi e Catirina.jpeg";
@@ -124,7 +123,10 @@ export default function BoiPaiDoCampoPage() {
               Explore os registros do Boi Pai do Campo reunidos na galeria do
               projeto.
             </p>
-            <Link className="boi-gallery-link" to="/galeria">
+            <Link
+              className="boi-gallery-link"
+              to="/galeria?categoria=boi-pai-do-campo"
+            >
               Explorar galeria <span aria-hidden="true">→</span>
             </Link>
           </div>

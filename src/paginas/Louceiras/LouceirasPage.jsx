@@ -172,7 +172,7 @@ export default function LouceirasPage() {
             <p>
               Explore os registros das Louceiras reunidos na galeria do projeto.
             </p>
-            <Link className="boi-gallery-link" to="/galeria">
+            <Link className="boi-gallery-link" to="/galeria?categoria=louceiras">
               Explorar galeria <span aria-hidden="true">→</span>
             </Link>
           </div>

@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import ImageViewer from "../../components/ImageViewer/ImageViewer";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
@@ -33,6 +34,27 @@ const naturalPhotoPathSort = ([pathA], [pathB]) =>
   });
 
 const filters = ["Todos", "Boi Pai do Campo", "Louceiras", "Fogosa", "Patrimônio Material"];
+const filterSlugs = {
+  "Boi Pai do Campo": "boi-pai-do-campo",
+  Louceiras: "louceiras",
+  Fogosa: "fogosa",
+  "Patrimônio Material": "patrimonio-material",
+};
+const filtersBySlug = Object.fromEntries(
+  Object.entries(filterSlugs).map(([filter, slug]) => [slug, filter]),
+);
+
+const shuffleEntries = (entries) => {
+  const shuffledEntries = [...entries];
+  for (let index = shuffledEntries.length - 1; index > 0; index -= 1) {
+    const randomIndex = Math.floor(Math.random() * (index + 1));
+    [shuffledEntries[index], shuffledEntries[randomIndex]] = [
+      shuffledEntries[randomIndex],
+      shuffledEntries[index],
+    ];
+  }
+  return shuffledEntries;
+};
 
 const galleryEntries = [
   ...brincantesPhotos
@@ -99,7 +121,10 @@ const galleryEntries = [
 ];
 
 export default function GalleryPage() {
-  const [activeFilter, setActiveFilter] = useState("Todos");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeFilter =
+    filtersBySlug[searchParams.get("categoria")] ?? "Todos";
+  const [randomizedEntries] = useState(() => shuffleEntries(galleryEntries));
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedImageIndex, setSelectedImageIndex] = useState(null);
   const imageOpenerRef = useRef(null);
@@ -107,7 +132,7 @@ export default function GalleryPage() {
 
   const filteredEntries =
     activeFilter === "Todos"
-      ? galleryEntries
+      ? randomizedEntries
       : galleryEntries.filter((entry) => entry.category === activeFilter);
   const activeFamilies = familiesByCategory[activeFilter];
   const selectedEntry =
@@ -143,7 +168,11 @@ export default function GalleryPage() {
   ];
 
   const handleFilterChange = (filter) => {
-    setActiveFilter(filter);
+    if (filter === "Todos") {
+      setSearchParams({}, { replace: true });
+    } else {
+      setSearchParams({ categoria: filterSlugs[filter] }, { replace: true });
+    }
     setCurrentPage(1);
     setSelectedImageIndex(null);
   };

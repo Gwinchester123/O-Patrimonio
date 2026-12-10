@@ -3,13 +3,14 @@ import { Link } from "react-router-dom";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import ImageViewer from "../../components/ImageViewer/ImageViewer";
-import camara from "../../assets/camara-municipal.jpeg";
 import casaJudite from "../../assets/optimized/casa-judite.jpg";
-import casaraoCvt from "../../assets/casarao-cvt-CYRoJMX4.jpeg";
+import casaraoCvt from "../../assets/casarao-cvt.jpg";
 import villaEstacio from "../../assets/casarao-villa-estacio.jpeg";
-import colegio from "../../assets/colegio-diocesano.jpeg";
+import colegio from "../../assets/colegio-diocesano.jpg";
 import palacio from "../../assets/palacio-episcopal.jpeg";
 import "./PatrimonioMaterial.css";
+
+const camara = "https://res.cloudinary.com/nmvcfqcp/image/upload/v1796852171/camara_municipal.jpg";
 
 const patrimonio = [
   {

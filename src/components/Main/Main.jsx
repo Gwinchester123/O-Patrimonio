@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import boiPaiDoCampo from "../../assets/optimized/boi-pai-do-campo-cover.jpg";
 import fogosaCover from "../../assets/optimized/fogosa-cover.jpg";
 import louceirasCover from "../../assets/optimized/louceiras-cover.jpg";
-import patrimonioMaterial from "../../assets/optimized/foto_card_patrimonio_material.jpg";
+import patrimonioMaterial from "../../assets/patrimonio-cultural-card.jpg";
 
 const manifestations = [
   {
