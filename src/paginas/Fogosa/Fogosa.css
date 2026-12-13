@@ -1,40 +1,13 @@
 @import "../Louceiras/Louceiras.css";
 
-.manifestation-row.fogosa-history-row {
-  display: flow-root;
-}
-
 .manifestation-row.fogosa-history-row .fogosa-history-copy p {
   text-align: left;
-}
-
-.manifestation-row.fogosa-history-row .fogosa-history-copy {
-  display: block;
 }
 
 .manifestation-row.fogosa-history-row .fogosa-history-copy h2 {
   margin-bottom: 14px;
 }
 
-.boi-history-image.fogosa-history-image {
-  float: left;
-  width: min(38%, 400px);
-  height: auto;
-  margin: 0 clamp(20px, 3vw, 40px) 18px 0;
-}
-
-.boi-history-image.fogosa-history-image img {
-  height: auto;
-}
-
 .fogosa-family-grid .manifestation-person-card:nth-child(2) .manifestation-person-figure {
   object-position: center 25%;
-}
-
-@media (max-width: 700px) {
-  .boi-history-image.fogosa-history-image {
-    float: none;
-    width: min(100%, 520px);
-    margin: 0 auto 24px;
-  }
 }

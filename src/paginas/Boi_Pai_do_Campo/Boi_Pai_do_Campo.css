@@ -41,7 +41,7 @@
   margin: 0 0 14px;
   padding-inline: 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (11px));
   letter-spacing: 1.1px;
   text-transform: uppercase;
 }
@@ -106,7 +106,7 @@
   display: inline-block;
   margin-bottom: 12px;
   color: #e8bd91;
-  font-size: 11px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (11px));
   font-weight: 700;
   letter-spacing: 1.7px;
   text-transform: uppercase;
@@ -116,7 +116,7 @@
   margin: 0;
   color: #fff8ee;
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(48px, 7.2vw, 88px);
+  font-size: calc(var(--accessibility-text-scale, 1) * (clamp(48px, 7.2vw, 88px)));
   font-weight: 600;
   line-height: 0.92;
   white-space: nowrap;
@@ -126,7 +126,7 @@
   max-width: 500px;
   margin: 18px 0 0;
   color: rgba(255, 248, 238, 0.92);
-  font-size: clamp(16px, 2vw, 20px);
+  font-size: calc(var(--accessibility-text-scale, 1) * (clamp(16px, 2vw, 20px)));
   line-height: 1.65;
 }
 
@@ -189,7 +189,7 @@
   margin: 0 0 4px;
   color: var(--brown);
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(34px, 4vw, 48px);
+  font-size: calc(var(--accessibility-text-scale, 1) * (clamp(34px, 4vw, 48px)));
   font-weight: 600;
   line-height: 1.02;
 }
@@ -198,7 +198,7 @@
 .boi-gallery-copy p {
   margin: 0;
   color: var(--text);
-  font-size: 1rem;
+  font-size: calc(var(--accessibility-text-scale, 1) * (1rem));
   line-height: 1.8;
 }
 
@@ -206,12 +206,12 @@
   margin: 0;
   text-align: justify;
   text-justify: inter-word;
-  font-size: 1.05rem;
+  font-size: calc(var(--accessibility-text-scale, 1) * (1.05rem));
   line-height: 1.72;
 }
 
 .boi-history-copy p {
-  font-size: clamp(1.05rem, 1.35vw, 1.375rem);
+  font-size: calc(var(--accessibility-text-scale, 1) * (clamp(1.05rem, 1.35vw, 1.375rem)));
   line-height: 1.55;
 }
 
@@ -305,7 +305,7 @@
   padding: 0 7px;
   color: var(--brown);
   font-family: "Cormorant Garamond", serif;
-  font-size: 25px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (25px));
   font-weight: 600;
   line-height: 1.1;
 }
@@ -335,7 +335,7 @@
 
 .boi-gallery-copy h2 {
   margin-bottom: 8px;
-  font-size: clamp(30px, 3.2vw, 38px);
+  font-size: calc(var(--accessibility-text-scale, 1) * (clamp(30px, 3.2vw, 38px)));
 }
 
 .boi-gallery-copy p {
@@ -351,7 +351,7 @@
   border-radius: 3px;
   background: var(--brown);
   color: #fff8ee;
-  font-size: 13px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (13px));
   font-weight: 700;
   letter-spacing: 0.3px;
   transition:
@@ -365,7 +365,7 @@
 }
 
 .boi-gallery-link span {
-  font-size: 18px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (18px));
   line-height: 1;
 }
 
@@ -516,7 +516,7 @@
   }
 
   .boi-hero h1 {
-    font-size: clamp(34px, 9vw, 56px);
+    font-size: calc(var(--accessibility-text-scale, 1) * (clamp(34px, 9vw, 56px)));
     white-space: normal;
   }
 
@@ -593,7 +593,7 @@
 @media (max-width: 420px) {
   .manifestation-topline {
     gap: 6px;
-    font-size: 10px;
+    font-size: calc(var(--accessibility-text-scale, 1) * (10px));
     letter-spacing: 0.7px;
   }
 
@@ -603,7 +603,7 @@
   }
 
   .manifestation-kicker {
-    font-size: 9px;
+    font-size: calc(var(--accessibility-text-scale, 1) * (9px));
     letter-spacing: 1.2px;
   }
 

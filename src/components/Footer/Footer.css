@@ -11,12 +11,12 @@
 .footer strong {
   color: #fff6e8;
   font-family: "Cormorant Garamond", serif;
-  font-size: 17px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (17px));
 }
 
 .footer p {
   margin: 8px 0 0;
-  font-size: 14px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (14px));
   line-height: 1.7;
 }
 
@@ -27,7 +27,7 @@
 
 .footer-title {
   color: #bd742b;
-  font-size: 12px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (12px));
   font-weight: 700;
   letter-spacing: 1.4px;
 }
@@ -46,7 +46,7 @@
 
 .footer-navigation a {
   color: #d7c8b4;
-  font-size: 14px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (14px));
   transition: color 0.2s ease;
 }
 
@@ -65,7 +65,7 @@
   padding-top: 10px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   color: #6f6254;
-  font-size: 12px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (12px));
 }
 
 .footer-links {

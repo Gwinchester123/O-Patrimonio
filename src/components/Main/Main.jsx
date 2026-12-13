@@ -1,14 +1,13 @@
 import Banner from "../Banner/Banner";
 import { Link } from "react-router-dom";
-import boiPaiDoCampo from "../../assets/optimized/boi-pai-do-campo-cover.jpg";
-import fogosaCover from "../../assets/optimized/fogosa-cover.jpg";
 import louceirasCover from "../../assets/optimized/louceiras-cover.jpg";
 import patrimonioMaterial from "../../assets/patrimonio-cultural-card.jpg";
 
 const manifestations = [
   {
     title: "Boi Pai do Campo",
-    image: boiPaiDoCampo,
+    image:
+      "https://res.cloudinary.com/nmvcfqcp/image/upload/v1797187972/Boi_da_Faceira_em_Festa_Noturna.png",
     link: "/boi-pai-do-campo",
     description:
       "Personagens, tramas e memórias dessa tradição local.",
@@ -22,7 +21,8 @@ const manifestations = [
   },
   {
     title: "Fogosa",
-    image: fogosaCover,
+    image:
+      "https://res.cloudinary.com/nmvcfqcp/image/upload/v1797188657/Fogosa_Foto00.jpg",
     link: "/fogosa",
     description:
       "Preparo feito por famílias e registros que preservam esse sabor tradicional.",

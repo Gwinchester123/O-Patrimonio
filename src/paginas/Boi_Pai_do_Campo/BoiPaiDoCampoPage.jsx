@@ -3,7 +3,6 @@ import "./Boi_Pai_do_Campo.css";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import CharacterViewer from "../../components/CharacterViewer/CharacterViewer";
-import boiPaiDoCampoCapa from "../../assets/optimized/boi-pai-do-campo-cover.jpg";
 
 import mestreChico from "../../assets/optimized/mestre-chico.jpg";
 import nossoBoi from "../../assets/optimized/nosso-boi.jpg";
@@ -49,17 +48,19 @@ export default function BoiPaiDoCampoPage() {
 
         <section
           className="boi-hero boi-content-container"
-          style={{ backgroundImage: `url("${boiPaiDoCampoCapa}")` }}
+          style={{
+            backgroundImage:
+              'url("https://res.cloudinary.com/nmvcfqcp/image/upload/v1797187972/Boi_da_Faceira_em_Festa_Noturna.png")',
+          }}
           aria-labelledby="boi-page-title"
         >
           <div className="boi-hero-content">
             <span className="manifestation-kicker">
-              Manifestação cultural de Faceira
+              Manifestação cultural
             </span>
             <h1 id="boi-page-title">Boi Pai do Campo</h1>
             <p>
-              Uma tradição comunitária que atravessa gerações e mantém viva a
-              memória de Faceira.
+              Uma tradição comunitária que atravessa gerações
             </p>
           </div>
         </section>

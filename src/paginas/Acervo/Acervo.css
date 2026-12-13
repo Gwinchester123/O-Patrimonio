@@ -28,14 +28,14 @@
   margin: 0 0 12px;
   color: var(--brown);
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(40px, 5vw, 62px);
+  font-size: calc(var(--accessibility-text-scale, 1) * (clamp(40px, 5vw, 62px)));
   line-height: 1;
 }
 
 .event-page p {
   margin: 0 0 16px;
   color: var(--text);
-  font-size: 1.02rem;
+  font-size: calc(var(--accessibility-text-scale, 1) * (1.02rem));
   line-height: 1.8;
 }
 
@@ -46,7 +46,7 @@
   border-radius: 999px;
   background: rgba(199, 123, 42, 0.12);
   color: var(--orange-dark);
-  font-size: 12px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (12px));
   font-weight: 700;
   letter-spacing: 1.2px;
   text-transform: uppercase;
@@ -95,21 +95,21 @@
 .acervo-link-title {
   color: var(--brown);
   font-family: "Cormorant Garamond", serif;
-  font-size: 1.32rem;
+  font-size: calc(var(--accessibility-text-scale, 1) * (1.32rem));
   font-weight: 700;
   line-height: 1.25;
 }
 
 .acervo-link-source {
   color: var(--text);
-  font-size: 0.9rem;
+  font-size: calc(var(--accessibility-text-scale, 1) * (0.9rem));
   line-height: 1.5;
 }
 
 @media (max-width: 800px) {
   .acervo-list {
     padding-left: 18px;
-    font-size: 0.96rem;
+    font-size: calc(var(--accessibility-text-scale, 1) * (0.96rem));
   }
 
   .event-page {
@@ -126,10 +126,10 @@
   }
 
   .event-page h1 {
-    font-size: 42px;
+    font-size: calc(var(--accessibility-text-scale, 1) * (42px));
   }
 
   .event-page p {
-    font-size: 0.96rem;
+    font-size: calc(var(--accessibility-text-scale, 1) * (0.96rem));
   }
 }

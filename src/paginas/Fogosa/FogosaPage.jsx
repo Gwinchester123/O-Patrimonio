@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import CharacterViewer from "../../components/CharacterViewer/CharacterViewer";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
-import fogosaCover from "../../assets/optimized/fogosa-cover.jpg";
 import { fogosaFamilies } from "../../data/fogosaImages";
 import "./Fogosa.css";
 
@@ -46,7 +45,10 @@ export default function FogosaPage() {
 
         <section
           className="boi-hero boi-content-container"
-          style={{ backgroundImage: `url("${fogosaCover}")` }}
+          style={{
+            backgroundImage:
+              'url("https://res.cloudinary.com/nmvcfqcp/image/upload/v1797188657/Fogosa_Foto00.jpg")',
+          }}
           aria-labelledby="fogosa-page-title"
         >
           <div className="boi-hero-content">
@@ -59,11 +61,8 @@ export default function FogosaPage() {
           </div>
         </section>
 
-        <section className="manifestation-row fogosa-history-row boi-content-container">
-          <div className="manifestation-copy fogosa-history-copy">
-            <div className="boi-history-image fogosa-history-image">
-              <img src={fogosaHistoryImage} alt="Artesã preparando fogosas" />
-            </div>
+        <section className="manifestation-row louceiras-family-row fogosa-history-row boi-content-container">
+          <div className="manifestation-copy louceiras-family-copy fogosa-history-copy">
             <h2>História e origem</h2>
             <p>
               A fogosa é um doce feito com farinha de mandioca, açúcar e leite

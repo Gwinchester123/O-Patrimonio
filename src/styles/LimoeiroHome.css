@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
 
 :root {
+  --accessibility-text-scale: 1;
   --cream: #f4ead2;
   --cream-light: #faf3e1;
   --brown: #3b2819;
@@ -67,33 +68,179 @@ main:focus-visible {
   outline-offset: 3px;
 }
 
-html[data-text-size="large"] body :is(
-  h1, h2, h3, h4, p, a, button, li, label, small,
-  .eyebrow, .footer-title, .gallery-label, .gallery-kicker, .event-meta
-) {
-  font-size: calc(1em * 1.15);
+html[data-text-size="large"] {
+  --accessibility-text-scale: 1.15;
 }
 
-html[data-text-size="larger"] body :is(
-  h1, h2, h3, h4, p, a, button, li, label, small,
-  .eyebrow, .footer-title, .gallery-label, .gallery-kicker, .event-meta
-) {
-  font-size: calc(1em * 1.3);
+html[data-text-size="larger"] {
+  --accessibility-text-scale: 1.3;
 }
 
-html[data-high-contrast="true"] body,
-html[data-high-contrast="true"] body *:not(img):not(video):not(iframe) {
-  color: #000 !important;
-  background-color: #fff !important;
-  background-image: none !important;
-  border-color: #000 !important;
-  box-shadow: none !important;
-  text-shadow: none !important;
-  opacity: 1;
+html[data-text-size] .manifestations .section-heading {
+  height: auto;
+  min-height: 10rem;
+  padding-block: 1rem;
+}
+
+html[data-text-size] .manifestations .cards {
+  margin-top: 0;
+}
+
+html[data-text-size] .about {
+  overflow: visible;
+}
+
+html[data-text-size] .footer-bottom {
+  position: static;
+  grid-column: 1 / -1;
+  margin-top: 1rem;
+}
+
+html[data-text-size] .gallery-header,
+html[data-text-size] .gallery-toolbar {
+  flex-wrap: wrap;
+}
+
+html[data-text-size] .boi-hero h1 {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+html[data-high-contrast="true"] {
+  color-scheme: light;
+  --cream: #fff;
+  --cream-light: #fff;
+  --brown: #000;
+  --brown-dark: #000;
+  --orange: #000;
+  --orange-dark: #000;
+  --text: #000;
+  --muted: #000;
+  --white: #fff;
+}
+
+html[data-high-contrast="true"] body {
+  background-color: #fff;
+  color: #000;
+}
+
+html[data-high-contrast="true"] .hero :is(
+  .hero-content,
+  .eyebrow,
+  h1,
+  p,
+  a
+) {
+  color: #fff;
+}
+
+html[data-high-contrast="true"] .manifestations :is(
+  h2,
+  h3,
+  p,
+  a,
+  span,
+  small,
+  .eyebrow
+) {
+  color: #000;
+}
+
+html[data-high-contrast="true"] .manifestations .card {
+  border-color: #000;
+}
+
+html[data-high-contrast="true"] .about {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.78)),
+    url("/horizonte-dourado-colonial.png");
+  color: #fff;
+}
+
+html[data-high-contrast="true"] .about :is(h2, p, a, span, em) {
+  color: #fff;
+}
+
+html[data-high-contrast="true"] .home-about-button {
+  border: 2px solid #fff;
+  background: #000;
+  color: #fff;
+}
+
+html[data-high-contrast="true"] .gallery-cta :is(h2, p, a, span, .eyebrow) {
+  color: #000;
+}
+
+html[data-high-contrast="true"] .gallery-cta .button-primary,
+html[data-high-contrast="true"] .gallery-cta .button-outline:hover {
+  color: #fff;
 }
 
 html[data-high-contrast="true"] body a {
   text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+}
+
+html[data-high-contrast="true"] body :focus-visible {
+  outline: 3px solid #000 !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #ff0;
+}
+
+html[data-high-contrast="true"] body :is(.topbar, .footer) {
+  background-color: #000;
+  color: #fff;
+}
+
+html[data-high-contrast="true"] .footer-bottom {
+  border-color: #fff;
+  color: #fff;
+}
+
+html[data-high-contrast="true"] .topbar nav a,
+html[data-high-contrast="true"] .footer a {
+  color: #fff;
+}
+
+html[data-high-contrast="true"] .topbar .menu-toggle {
+  border-color: #fff;
+}
+
+html[data-high-contrast="true"] .topbar nav a::after {
+  background-color: #ff0;
+}
+
+html[data-high-contrast="true"] body :is(button, input, select, textarea) {
+  border-color: #000;
+}
+
+html[data-high-contrast="true"] body :is(input, select, textarea) {
+  background-color: #fff;
+  color: #000;
+}
+
+html[data-high-contrast="true"] body :is(
+  .manifestation-row,
+  .gallery-toolbar,
+  .gallery-card,
+  .gallery-card-thumb,
+  .acervo-link,
+  .event-page-inner,
+  .patrimonio-history-dialog,
+  .manifestation-person-card
+) {
+  border-color: #000;
+}
+
+html[data-high-contrast="true"] .accessibility-panel {
+  border-color: #000;
+  background-color: #fff;
+  color: #000;
+}
+
+html[data-high-contrast="true"] .accessibility-panel :is(h2, h3, p) {
+  color: #000;
 }
 
 body {
@@ -101,7 +248,7 @@ body {
   background: var(--cream);
   color: var(--text);
   font-family: "Montserrat", sans-serif;
-  font-size: 19px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (19px));
 }
 
 a {
@@ -126,7 +273,7 @@ a {
 
 .brand {
   font-family: "Cormorant Garamond", serif;
-  font-size: 24px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (24px));
   font-weight: 700;
 }
 
@@ -137,7 +284,7 @@ a {
 }
 
 .topbar nav a {
-  font-size: 13px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (13px));
   color: #d9cdbc;
   transition: color .2s ease;
 }
@@ -219,7 +366,7 @@ a {
   display: block;
   margin-bottom: 10px;
   color: var(--orange);
-  font-size: 11px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (11px));
   font-weight: 700;
   letter-spacing: 2px;
 }
@@ -231,7 +378,7 @@ a {
 .hero h1 {
   margin: 0;
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(66px, 9vw, 104px);
+  font-size: calc(var(--accessibility-text-scale, 1) * (clamp(66px, 9vw, 104px)));
   line-height: .8;
   font-weight: 600;
 }
@@ -247,7 +394,7 @@ a {
   max-width: 550px;
   margin: 28px auto;
   color: #eee2ce;
-  font-size: 1.12rem;
+  font-size: calc(var(--accessibility-text-scale, 1) * (1.12rem));
   line-height: 1.8;
 }
 
@@ -261,7 +408,7 @@ a {
   min-height: 46px;
   padding: 0 22px;
   border-radius: 3px;
-  font-size: 13px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (13px));
   font-weight: 600;
   transition:
     color 0.22s ease,
@@ -318,7 +465,7 @@ a {
 .section h2 {
   margin: 0 0 8px;
   font-family: "Cormorant Garamond", serif;
-  font-size: 36px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (36px));
   line-height: 1;
 }
 
@@ -326,7 +473,7 @@ a {
 .gallery-cta > p {
   margin: 0;
   color: var(--muted);
-  font-size: 1.05rem;
+  font-size: calc(var(--accessibility-text-scale, 1) * (1.05rem));
   line-height: 1.6;
 }
 
@@ -334,7 +481,7 @@ a {
   padding: 9px 13px;
   border: 1px solid #cfc2ab;
   background: rgba(255,255,255,.35);
-  font-size: 12px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (12px));
   white-space: nowrap;
 }
 
@@ -361,7 +508,7 @@ a {
 
 .manifestations .eyebrow {
   margin: 0 0 10px;
-  font-size: 12px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (12px));
   line-height: 1.2;
   letter-spacing: 1.8px;
 }
@@ -369,14 +516,14 @@ a {
 .manifestations.section h2 {
   margin: 0 0 10px;
   color: var(--brown-dark);
-  font-size: 32px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (32px));
   font-weight: 700;
   line-height: 1.08;
 }
 
 .manifestations .section-heading p {
   color: #74675a;
-  font-size: 17px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (17px));
   line-height: 1.5;
   text-align: left;
 }
@@ -392,13 +539,13 @@ a {
   border-radius: 4px;
   background: transparent;
   color: var(--text);
-  font-size: 13px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (13px));
   line-height: 1.5;
 }
 
 .manifestations .small-link {
   padding: 7px 12px;
-  font-size: 12px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (12px));
 }
 
 .cards {
@@ -469,7 +616,7 @@ a {
 .card h3 {
   margin: 0 0 8px;
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(20px, 1.35vw, 28px);
+  font-size: calc(var(--accessibility-text-scale, 1) * (clamp(20px, 1.35vw, 28px)));
 }
 
 .card p {
@@ -477,7 +624,7 @@ a {
   min-height: 42px;
   margin: 0 0 13px;
   color: var(--muted);
-  font-size: clamp(0.9rem, 0.9vw, 1.1rem);
+  font-size: calc(var(--accessibility-text-scale, 1) * (clamp(0.9rem, 0.9vw, 1.1rem)));
   line-height: 1.55;
 }
 
@@ -489,7 +636,7 @@ a {
 .card-cta {
   margin-top: auto;
   color: var(--orange-dark);
-  font-size: clamp(12px, 0.8vw, 15px);
+  font-size: calc(var(--accessibility-text-scale, 1) * (clamp(12px, 0.8vw, 15px)));
   font-weight: 600;
 }
 
@@ -553,7 +700,7 @@ a {
 .about h2 {
   margin: 0 0 22px;
   color: #fffaf3;
-  font-size: clamp(48px, 4.5vw, 62px);
+  font-size: calc(var(--accessibility-text-scale, 1) * (clamp(48px, 4.5vw, 62px)));
   font-weight: 600;
   letter-spacing: -1px;
   line-height: 0.95;
@@ -563,7 +710,7 @@ a {
   max-width: 790px;
   margin: 0 auto 8px;
   color: #eee0d0;
-  font-size: clamp(15px, 1.4vw, 19px);
+  font-size: calc(var(--accessibility-text-scale, 1) * (clamp(15px, 1.4vw, 19px)));
   line-height: 1.55;
 }
 
@@ -579,7 +726,7 @@ a {
   background: #c77b2a;
   color: #fffaf0;
   box-shadow: 0 14px 28px rgba(20, 8, 4, 0.22);
-  font-size: 16px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (16px));
   font-weight: 700;
   transition: background 0.2s ease, transform 0.2s ease;
 }
@@ -590,7 +737,7 @@ a {
 }
 
 .home-about-button span {
-  font-size: 22px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (22px));
   line-height: 1;
 }
 
@@ -610,7 +757,7 @@ a {
 .gallery-cta h2 {
   margin-bottom: 10px;
   color: var(--orange);
-  font-size: 33px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (33px));
 }
 
 .cta-actions {
@@ -639,18 +786,18 @@ a {
 .footer strong {
   color: #fff6e8;
   font-family: "Cormorant Garamond", serif;
-  font-size: 17px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (17px));
 }
 
 .footer p {
   margin: 8px 0 0;
-  font-size: 11px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (11px));
   line-height: 1.7;
 }
 
 .footer-title {
   color: #bd742b;
-  font-size: 10px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (10px));
   font-weight: 700;
   letter-spacing: 1.4px;
 }
@@ -665,7 +812,7 @@ a {
   padding-top: 10px;
   border-top: 1px solid rgba(255,255,255,.08);
   color: #6f6254;
-  font-size: 10px;
+  font-size: calc(var(--accessibility-text-scale, 1) * (10px));
 }
 
 
@@ -702,7 +849,7 @@ a {
   }
 
   .topbar nav a {
-    font-size: 12px;
+    font-size: calc(var(--accessibility-text-scale, 1) * (12px));
   }
 
   .menu-toggle {
@@ -769,11 +916,11 @@ a {
   }
 
   .about h2 {
-    font-size: 46px;
+    font-size: calc(var(--accessibility-text-scale, 1) * (46px));
   }
 
   .about-copy > p {
-    font-size: 15px;
+    font-size: calc(var(--accessibility-text-scale, 1) * (15px));
   }
 
   .home-about-button {
@@ -801,7 +948,7 @@ a {
   }
 
   .hero h1 {
-    font-size: clamp(34px, 10vw, 50px);
+    font-size: calc(var(--accessibility-text-scale, 1) * (clamp(34px, 10vw, 50px)));
   }
 
   .hero-content {
@@ -810,20 +957,20 @@ a {
 
   .eyebrow.light {
     margin-bottom: 2px;
-    font-size: 8px;
+    font-size: calc(var(--accessibility-text-scale, 1) * (8px));
     letter-spacing: 1px;
   }
 
   .hero .hero-subtitle {
     margin-top: 4px;
-    font-size: 13px;
+    font-size: calc(var(--accessibility-text-scale, 1) * (13px));
   }
 
   .hero .button {
     min-height: 36px;
     margin-top: 6px;
     padding: 0 12px;
-    font-size: 11px;
+    font-size: calc(var(--accessibility-text-scale, 1) * (11px));
   }
 
   .section {
@@ -831,11 +978,11 @@ a {
   }
 
   .manifestations.section h2 {
-    font-size: clamp(27px, 8vw, 32px);
+    font-size: calc(var(--accessibility-text-scale, 1) * (clamp(27px, 8vw, 32px)));
   }
 
   .manifestations .section-heading p {
-    font-size: 16px;
+    font-size: calc(var(--accessibility-text-scale, 1) * (16px));
   }
 
   .section-heading {
@@ -869,7 +1016,7 @@ a {
   }
 
   .card h3 {
-    font-size: 24px;
+    font-size: calc(var(--accessibility-text-scale, 1) * (24px));
   }
 
   .card p {
@@ -878,11 +1025,11 @@ a {
   }
 
   .hero h1 {
-    font-size: 58px;
+    font-size: calc(var(--accessibility-text-scale, 1) * (58px));
   }
 
   .hero p {
-    font-size: 14px;
+    font-size: calc(var(--accessibility-text-scale, 1) * (14px));
   }
 
   .cta-actions {
