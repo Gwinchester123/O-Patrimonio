@@ -218,6 +218,13 @@
   object-fit: contain;
 }
 
+.about-partner-image-secult {
+  display: block;
+  max-width: 92%;
+  max-height: 82%;
+  object-fit: contain;
+}
+
 .about-partner-card h3 {
   margin: 24px 0 0;
   color: #365742;

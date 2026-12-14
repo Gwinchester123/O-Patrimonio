@@ -94,11 +94,16 @@ export default function SobrePage() {
               <h3>Educação &amp; Pesquisa Técnico-Científica</h3>
             </article>
 
-            <article
-              className="about-partner-card about-partner-card-placeholder"
-              aria-hidden="true"
-            >
-              <div className="about-partner-image-frame" />
+            <article className="about-partner-card">
+              <div className="about-partner-image-frame">
+                <img
+                  className="about-partner-image-secult"
+                  src="/parceiros/secult-limoeiro-do-norte.png"
+                  alt="Secretaria Municipal de Cultura e Turismo de Limoeiro do Norte"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Secretaria Municipal de Cultura e Turismo</h3>
             </article>
 
             <article className="about-partner-card">
