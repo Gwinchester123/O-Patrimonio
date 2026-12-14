@@ -976,7 +976,8 @@ a {
   }
 
   .manifestations.section h2 {
-    font-size: calc(var(--accessibility-text-scale, 1) * (clamp(27px, 8vw, 32px)));
+    font-size: calc(var(--accessibility-text-scale, 1) * (clamp(17px, 5.2vw, 27px)));
+    white-space: nowrap;
   }
 
   .manifestations .section-heading p {

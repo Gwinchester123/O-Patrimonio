@@ -16,8 +16,13 @@ const personagens = [
   { nome: "Boi Pai do Campo", imagem: nossoBoi },
   { nome: "Mestre Chico", imagem: mestreChicoCard },
   { nome: "Dr. Boi e Catirina", imagem: doutorBoiCatirinaCard },
-  { nome: "Personagem", imagem: boiFigura },
-  { nome: "Personagem", imagem: mapaPersonagens },
+  { nome: "Cordão de Índios", imagem: boiFigura },
+  { nome: "Cordão Vermelho", imagem: mapaPersonagens },
+  {
+    nome: "Cordão Azul",
+    imagem:
+      "https://res.cloudinary.com/nmvcfqcp/image/upload/v1797255031/Cord%C3%A3o_Azul.png",
+  },
 ];
 
 const videos = [

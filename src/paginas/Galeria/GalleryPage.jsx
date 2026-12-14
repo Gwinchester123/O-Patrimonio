@@ -11,10 +11,6 @@ import {
 import { fogosaFamilies } from "../../data/fogosaImages";
 import { louceirasFamilies } from "../../data/louceirasImages";
 import "./Galeria.css";
-<<<<<<< HEAD
-=======
-import patrimonioMaterial from "../../assets/optimized/patrimonio-cultural-card.jpg";
->>>>>>> 053a50b32ba4cac34fcc5c3c5de7316488e5b265
 const brincantesPhotos = Object.entries(boiPaiDoCampoImageUrls);
 const familiesByCategory = {
   Fogosa: fogosaFamilies,
@@ -133,15 +129,22 @@ export default function GalleryPage() {
       ? randomizedEntries
       : galleryEntries.filter((entry) => entry.category === activeFilter);
   const activeFamilies = familiesByCategory[activeFilter];
-  const selectedEntry =
-    selectedImageIndex === null ? null : filteredEntries[selectedImageIndex];
 
   const totalPages =
     activeFamilies
       ? activeFamilies.length
       : Math.max(1, Math.ceil(filteredEntries.length / itemsPerPage));
   const safePage = Math.min(currentPage, totalPages);
-  const visibleEntries = filteredEntries.slice((safePage - 1) * itemsPerPage, safePage * itemsPerPage);
+  const visibleEntries = filteredEntries.slice(
+    (safePage - 1) * itemsPerPage,
+    safePage * itemsPerPage,
+  );
+  const currentFamily = activeFamilies?.[safePage - 1];
+  const viewerEntries = currentFamily
+    ? filteredEntries.filter((entry) => entry.familyId === currentFamily.id)
+    : visibleEntries;
+  const selectedEntry =
+    selectedImageIndex === null ? null : viewerEntries[selectedImageIndex];
   const visiblePageCount = Math.min(5, totalPages);
   const firstVisiblePage = Math.max(
     1,
@@ -269,39 +272,37 @@ export default function GalleryPage() {
 
         {activeFamilies ? (
           <div className="gallery-family-sections">
-            {activeFamilies.slice(safePage - 1, safePage).map((family) => (
+            {currentFamily && (
               <section
                 className="gallery-family-section"
-                key={family.id}
-                aria-labelledby={`gallery-family-${family.id}`}
+                key={currentFamily.id}
+                aria-labelledby={`gallery-family-${currentFamily.id}`}
               >
                 <h2
                   className="gallery-family-heading"
-                  id={`gallery-family-${family.id}`}
+                  id={`gallery-family-${currentFamily.id}`}
                 >
-                  {family.title}
+                  {currentFamily.title}
                 </h2>
                 <div className="gallery-grid">
-                  {filteredEntries.map((entry, index) => ({ entry, index }))
-                    .filter(({ entry }) => entry.familyId === family.id)
-                    .map(({ entry, index }, familyIndex) =>
-                      renderGalleryCard(
-                        entry,
-                        index,
-                        familyIndex < 3,
-                        familyIndex === 0,
-                      ),
-                    )}
+                  {viewerEntries.map((entry, index) =>
+                    renderGalleryCard(
+                      entry,
+                      index,
+                      index < 3,
+                      index === 0,
+                    ),
+                  )}
                 </div>
               </section>
-            ))}
+            )}
           </div>
         ) : (
           <div className="gallery-grid">
             {visibleEntries.map((entry, index) =>
               renderGalleryCard(
                 entry,
-                (safePage - 1) * itemsPerPage + index,
+                index,
                 index < 3,
                 index === 0,
               ),
@@ -355,10 +356,9 @@ export default function GalleryPage() {
       </main>
 
       <ImageViewer
-        images={filteredEntries.map((entry) => ({
+        images={viewerEntries.map((entry) => ({
           src: entry.viewerImage ?? entry.image,
           alt: entry.imageAlt ?? entry.title,
-          caption: entry.caption,
         }))}
         selectedIndex={selectedImageIndex}
         onClose={() => setSelectedImageIndex(null)}

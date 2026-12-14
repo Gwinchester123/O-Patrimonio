@@ -8,7 +8,8 @@ import { louceirasFamilies } from "../../data/louceirasImages";
 import "./Louceiras.css";
 
 const braunaImage = louceirasFamilies[0].images[0];
-const pequenoImage = louceirasFamilies[1].images[7];
+const pequenoImage =
+  "https://res.cloudinary.com/nmvcfqcp/image/upload/v1796257793/Louceiras_Pequeno_Foto10.jpg";
 
 const familyImages = [
   { src: pequenoImage, alt: "Família Pequeno" },

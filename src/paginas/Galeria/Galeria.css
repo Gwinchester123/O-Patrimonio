@@ -151,6 +151,7 @@
   background: rgba(199, 123, 42, 0.12);
   color: var(--orange-dark);
   font-weight: 700;
+  text-transform: capitalize;
 }
 
 .gallery-card-count {
