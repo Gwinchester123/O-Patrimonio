@@ -50,7 +50,7 @@ export default function CharacterViewer({
                   src={thumbnail}
                   alt=""
                   aria-hidden="true"
-                  loading={index === 0 ? "eager" : "lazy"}
+                  loading="lazy"
                   decoding="async"
                 />
               ) : (

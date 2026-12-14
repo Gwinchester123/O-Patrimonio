@@ -1,9 +1,9 @@
 const cloudinaryBaseUrl =
-  "https://res.cloudinary.com/nmvcfqcp/image/upload/f_auto,q_auto";
+  "https://res.cloudinary.com/nmvcfqcp/image/upload/w_1600,c_limit,f_auto,q_auto";
 const cloudinaryThumbnailBaseUrl =
-  "https://res.cloudinary.com/nmvcfqcp/image/upload/w_480,c_limit,f_auto";
+  "https://res.cloudinary.com/nmvcfqcp/image/upload/w_480,c_limit,f_auto,q_auto";
 const cloudinaryViewerBaseUrl =
-  "https://res.cloudinary.com/nmvcfqcp/image/upload/w_1600,c_limit,f_auto";
+  "https://res.cloudinary.com/nmvcfqcp/image/upload/w_1600,c_limit,f_auto,q_auto";
 
 const boiPaiDoCampoPhotoFiles = [
   "Foto01.png",

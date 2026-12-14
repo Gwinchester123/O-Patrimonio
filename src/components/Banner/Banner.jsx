@@ -1,10 +1,16 @@
 import "./Banner.css";
-import bannerImage from "../../assets/banner-pagina-inicial.jpg";
+import bannerImage from "../../assets/optimized/banner-pagina-inicial.jpg";
 
 export default function Banner() {
   return (
     <section className="hero" id="inicio">
-      <img className="hero-background" src={bannerImage} alt="" />
+      <img
+        className="hero-background"
+        src={bannerImage}
+        alt=""
+        fetchPriority="high"
+        decoding="async"
+      />
       <div className="hero-overlay"></div>
 
       <div className="hero-content">

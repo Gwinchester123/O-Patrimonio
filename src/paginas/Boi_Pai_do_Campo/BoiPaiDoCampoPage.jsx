@@ -7,10 +7,10 @@ import CharacterViewer from "../../components/CharacterViewer/CharacterViewer";
 import mestreChico from "../../assets/optimized/mestre-chico.jpg";
 import nossoBoi from "../../assets/optimized/nosso-boi.jpg";
 
-import mestreChicoCard from "../../imagens/Boi_Pai_do_Campo/Personagens Relacionados/Card_MestreChico.png";
+import mestreChicoCard from "../../assets/optimized/mestre-chico-card.jpg";
 import doutorBoiCatirinaCard from "../../imagens/Boi_Pai_do_Campo/Personagens Relacionados/Dr do Boi e Catirina.jpeg";
-import boiFigura from "../../imagens/Boi_Pai_do_Campo/Personagens Relacionados/Boi.png";
-import mapaPersonagens from "../../imagens/Boi_Pai_do_Campo/Personagens Relacionados/mapa-14.png";
+import boiFigura from "../../assets/optimized/boi-personagem.jpg";
+import mapaPersonagens from "../../assets/optimized/mapa-personagens.jpg";
 
 const personagens = [
   { nome: "Boi Pai do Campo", imagem: nossoBoi },
@@ -50,7 +50,7 @@ export default function BoiPaiDoCampoPage() {
           className="boi-hero boi-content-container"
           style={{
             backgroundImage:
-              'url("https://res.cloudinary.com/nmvcfqcp/image/upload/v1797187972/Boi_da_Faceira_em_Festa_Noturna.png")',
+              'url("https://res.cloudinary.com/nmvcfqcp/image/upload/w_1920,c_limit,f_auto,q_auto/v1797187972/Boi_da_Faceira_em_Festa_Noturna.png")',
           }}
           aria-labelledby="boi-page-title"
         >
@@ -67,7 +67,12 @@ export default function BoiPaiDoCampoPage() {
 
         <section className="manifestation-row boi-content-container">
           <div className="boi-history-image">
-            <img src={mestreChico} alt="Mestre Chico, do Boi Pai do Campo" />
+            <img
+              src={mestreChico}
+              alt="Mestre Chico, do Boi Pai do Campo"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <div className="manifestation-copy boi-history-copy">
             <h2>História e origem</h2>

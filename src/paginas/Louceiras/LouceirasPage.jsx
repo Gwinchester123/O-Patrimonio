@@ -73,6 +73,8 @@ export default function LouceirasPage() {
                 src={pequenoImage}
                 alt=""
                 aria-hidden="true"
+                loading="lazy"
+                decoding="async"
               />
             </button>
             <h2 id="familia-pequeno-title">Família Pequeno</h2>
@@ -128,6 +130,8 @@ export default function LouceirasPage() {
                 src={braunaImage}
                 alt=""
                 aria-hidden="true"
+                loading="lazy"
+                decoding="async"
               />
             </button>
             <h2 id="familia-brauna-title">Família Braúna</h2>

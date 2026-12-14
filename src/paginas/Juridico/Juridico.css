@@ -77,6 +77,18 @@
   line-height: 1.75;
 }
 
+.legal-content ul {
+  margin: 0 0 18px;
+  padding-left: 1.5em;
+  color: #4d4654;
+  font-size: calc(var(--accessibility-text-scale, 1) * (16px));
+  line-height: 1.75;
+}
+
+.legal-content li + li {
+  margin-top: 6px;
+}
+
 .legal-content a {
   color: #9e5b1d;
   font-weight: 700;
@@ -107,6 +119,10 @@
   }
 
   .legal-content p {
+    font-size: calc(var(--accessibility-text-scale, 1) * (15px));
+  }
+
+  .legal-content ul {
     font-size: calc(var(--accessibility-text-scale, 1) * (15px));
   }
 }
