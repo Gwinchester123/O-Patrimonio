@@ -47,7 +47,7 @@ export default function FogosaPage() {
           className="boi-hero boi-content-container"
           style={{
             backgroundImage:
-              'url("https://res.cloudinary.com/nmvcfqcp/image/upload/v1797188657/Fogosa_Foto00.jpg")',
+              'url("https://res.cloudinary.com/nmvcfqcp/image/upload/w_1920,c_limit,f_auto,q_auto/v1797188657/Fogosa_Foto00.jpg")',
           }}
           aria-labelledby="fogosa-page-title"
         >

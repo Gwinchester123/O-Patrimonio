@@ -29,9 +29,7 @@ export default function Footer() {
 
         <p>
           <a
-            href="https://mail.google.com/mail/?view=cm&fs=1&to=opatrimonio71@gmail.com"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="mailto:opatrimonio71@gmail.com"
           >
             opatrimonio71@gmail.com
           </a>

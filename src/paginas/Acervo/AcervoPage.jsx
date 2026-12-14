@@ -38,9 +38,23 @@ export default function AcervoPage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span className="acervo-link-title">Festa</span>
+              <span className="acervo-link-title">Festa da Fogosa</span>
               <span className="acervo-link-source">
                 Fonte: Prefeitura Municipal de Limoeiro do Norte.
+              </span>
+            </a>
+
+            <a
+              className="acervo-link"
+              href="https://mapacultural.secult.ce.gov.br/files/agent/34312/curriculum-boi-pai-do-campo-2026-atz.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="acervo-link-title">
+                Currículo do Boi Pai do Campo
+              </span>
+              <span className="acervo-link-source">
+                Fonte: Mapa Cultural do Ceará.
               </span>
             </a>
 

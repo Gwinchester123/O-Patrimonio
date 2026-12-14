@@ -1,13 +1,13 @@
 import Banner from "../Banner/Banner";
 import { Link } from "react-router-dom";
 import louceirasCover from "../../assets/optimized/louceiras-cover.jpg";
-import patrimonioMaterial from "../../assets/patrimonio-cultural-card.jpg";
+import patrimonioMaterial from "../../assets/optimized/patrimonio-cultural-card.jpg";
 
 const manifestations = [
   {
     title: "Boi Pai do Campo",
     image:
-      "https://res.cloudinary.com/nmvcfqcp/image/upload/v1797187972/Boi_da_Faceira_em_Festa_Noturna.png",
+      "https://res.cloudinary.com/nmvcfqcp/image/upload/w_800,c_limit,f_auto,q_auto/v1797187972/Boi_da_Faceira_em_Festa_Noturna.png",
     link: "/boi-pai-do-campo",
     description:
       "Personagens, tramas e memórias dessa tradição local.",
@@ -22,7 +22,7 @@ const manifestations = [
   {
     title: "Fogosa",
     image:
-      "https://res.cloudinary.com/nmvcfqcp/image/upload/v1797188657/Fogosa_Foto00.jpg",
+      "https://res.cloudinary.com/nmvcfqcp/image/upload/w_800,c_limit,f_auto,q_auto/v1797188657/Fogosa_Foto00.jpg",
     link: "/fogosa",
     description:
       "Preparo feito por famílias e registros que preservam esse sabor tradicional.",
@@ -58,7 +58,7 @@ export default function Main() {
         </div>
 
         <div className="cards">
-          {manifestations.map((item, index) => (
+          {manifestations.map((item) => (
             <Link className="card" to={item.link} key={item.title}>
               <img
                 className={
@@ -70,7 +70,7 @@ export default function Main() {
                 }
                 src={item.image}
                 alt={item.title}
-                loading={index === 0 ? "eager" : "lazy"}
+                loading="lazy"
                 decoding="async"
               />
 

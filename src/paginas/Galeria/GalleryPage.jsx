@@ -11,6 +11,10 @@ import {
 import { fogosaFamilies } from "../../data/fogosaImages";
 import { louceirasFamilies } from "../../data/louceirasImages";
 import "./Galeria.css";
+<<<<<<< HEAD
+=======
+import patrimonioMaterial from "../../assets/optimized/patrimonio-cultural-card.jpg";
+>>>>>>> 053a50b32ba4cac34fcc5c3c5de7316488e5b265
 const brincantesPhotos = Object.entries(boiPaiDoCampoImageUrls);
 const familiesByCategory = {
   Fogosa: fogosaFamilies,

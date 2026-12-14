@@ -12,109 +12,125 @@ export default function PrivacidadePage() {
           <header className="legal-header">
             <span className="legal-eyebrow">INFORMAÇÕES LEGAIS</span>
             <h1>Política de Privacidade</h1>
-            <p className="legal-updated">Última atualização: 24 de novembro de 2026</p>
+            <p className="legal-updated">Última atualização: 14 de dezembro de 2026</p>
           </header>
 
           <div className="legal-content">
             <section>
-              <h2>1. Sobre esta política</h2>
+              <h2>1. Identificação e finalidade</h2>
               <p>
-                Esta Política explica como o portal O Patrimônio trata informações
-                relacionadas à navegação e ao uso do serviço. O responsável pelo
-                portal é Giliard Moura.
+                Esta Política de Privacidade descreve o tratamento de dados
+                pessoais relacionado ao portal O Patrimônio, projeto cultural e
+                acadêmico voltado à preservação e divulgação da memória de
+                Limoeiro do Norte – CE, sob responsabilidade de Giliard Moura. O
+                tratamento observará a Lei nº 13.709/2018 (Lei Geral de Proteção
+                de Dados Pessoais – LGPD) e demais normas aplicáveis.
               </p>
             </section>
 
             <section>
-              <h2>2. Dados coletados</h2>
+              <h2>2. Informações tratadas</h2>
               <p>
-                Atualmente, o portal não solicita cadastro e não possui formulário
-                próprio para coleta de dados pessoais. As páginas podem ser acessadas
-                normalmente sem informar nome, endereço de e-mail ou outros dados
-                pessoais.
+                A navegação pública não exige cadastro e, na versão informada, o
+                portal não dispõe de formulário próprio para coleta de dados
+                pessoais. O visitante não precisa informar nome, e-mail ou outros
+                dados cadastrais para consultar os conteúdos.
               </p>
               <p>
-                Informações enviadas voluntariamente por e-mail são utilizadas apenas
-                para responder à solicitação e realizar a conversa relacionada a ela.
-              </p>
-            </section>
-
-            <section>
-              <h2>3. Cookies e tecnologias semelhantes</h2>
-              <p>
-                O portal não utiliza cookies próprios ou ferramentas de rastreamento
-                para fins de publicidade ou análise de comportamento nesta versão.
+                A infraestrutura de hospedagem poderá processar registros técnicos,
+                como endereço IP, navegador, páginas solicitadas e horários de
+                acesso, necessários à operação e à segurança do serviço.
+                Informações encaminhadas voluntariamente por e-mail poderão ser
+                tratadas para atendimento da solicitação e continuidade do contato.
               </p>
             </section>
 
             <section>
-              <h2>4. Dados técnicos de acesso</h2>
+              <h2>3. Finalidades e fundamentos do tratamento</h2>
               <p>
-                A infraestrutura utilizada para hospedar o portal poderá processar
-                automaticamente registros técnicos mínimos, como endereço IP, tipo de
-                navegador, páginas solicitadas e horários de acesso, com a finalidade
-                de disponibilizar, proteger e manter a operação do serviço.
+                Os dados eventualmente tratados destinam-se à disponibilização e
+                proteção do portal, à identificação de falhas e ao atendimento de
+                solicitações. As bases legais serão determinadas conforme cada
+                operação, podendo incluir o legítimo interesse, respeitados os
+                direitos dos titulares, e o cumprimento de obrigações legais
+                efetivamente aplicáveis.
               </p>
             </section>
 
             <section>
-              <h2>5. Uso das informações</h2>
+              <h2>4. Conteúdo cultural e direitos de imagem</h2>
               <p>
-                Eventuais dados técnicos ou contatos voluntários são usados para
-                operar o portal, responder solicitações, corrigir problemas e proteger
-                o serviço contra uso indevido.
+                Os registros históricos e culturais poderão conter informações ou
+                imagens de pessoas identificáveis. Quando constituírem dados
+                pessoais sujeitos à LGPD, sua divulgação deverá observar a
+                finalidade cultural, a base legal aplicável e os direitos dos
+                titulares. Solicitações de esclarecimento, correção ou retirada de
+                conteúdo serão analisadas pelo responsável, considerando os
+                direitos envolvidos e a legislação aplicável.
               </p>
             </section>
 
             <section>
-              <h2>6. Compartilhamento</h2>
+              <h2>5. Cookies e tecnologias semelhantes</h2>
               <p>
-                Não comercializamos dados pessoais. Informações poderão ser
-                compartilhadas apenas com fornecedores técnicos necessários à hospedagem
-                do portal ou quando houver obrigação legal.
+                Na versão informada, o portal não utiliza cookies próprios ou
+                ferramentas de rastreamento para publicidade ou análise de
+                comportamento. Eventuais alterações nessas práticas deverão ser
+                refletidas nesta Política.
+              </p>
+            </section>
+
+            <section>
+              <h2>6. Compartilhamento de informações</h2>
+              <p>
+                Os dados pessoais não são comercializados. O compartilhamento
+                poderá ocorrer quando necessário à prestação de serviços de
+                hospedagem e infraestrutura, ou ao cumprimento de obrigação legal
+                ou determinação de autoridade competente. Os serviços externos
+                acessados por links possuem políticas próprias.
               </p>
             </section>
 
             <section>
               <h2>7. Segurança e retenção</h2>
               <p>
-                Adotamos medidas técnicas razoáveis para reduzir riscos de acesso
-                indevido. Quando houver contato por e-mail, os dados serão mantidos
-                pelo tempo necessário à resposta e à eventual obrigação aplicável.
+                A gestão busca adotar medidas técnicas e administrativas adequadas
+                à proteção dos dados pessoais. Os dados de contato serão mantidos
+                pelo período necessário ao atendimento da solicitação e ao
+                cumprimento de obrigações aplicáveis. Registros técnicos poderão
+                observar os prazos da infraestrutura utilizada e os requisitos
+                legais pertinentes. Encerrada a finalidade, os dados deverão ser
+                eliminados ou anonimizados, ressalvadas as hipóteses legais de
+                conservação.
               </p>
             </section>
 
             <section>
-              <h2>8. Seus direitos</h2>
+              <h2>8. Direitos dos titulares</h2>
               <p>
-                Você pode solicitar confirmação sobre informações pessoais enviadas
-                voluntariamente, pedir correção ou solicitar a exclusão do contato,
-                quando aplicável. Algumas informações poderão ser mantidas quando
-                necessário para cumprir obrigação legal ou resolver uma solicitação.
+                Nos termos da LGPD, os titulares poderão solicitar, conforme
+                aplicável, confirmação de tratamento, acesso, correção,
+                anonimização, bloqueio ou eliminação de dados, informações sobre
+                compartilhamento, portabilidade, revogação do consentimento e
+                oposição ao tratamento nas hipóteses legais. Também poderão
+                apresentar petição à Autoridade Nacional de Proteção de Dados. As
+                solicitações serão atendidas gratuitamente, observados os
+                requisitos legais e a confirmação de identidade quando necessária.
               </p>
             </section>
 
             <section>
-              <h2>9. Atualizações desta política</h2>
+              <h2>9. Atualizações e contato</h2>
               <p>
-                Esta política poderá ser atualizada quando houver alterações nas
-                funcionalidades, nos serviços ou em exigências legais. A data da última
-                revisão estará sempre disponível nesta página.
-              </p>
-            </section>
-
-            <section>
-              <h2>10. Contato</h2>
-              <p>
-                Para exercer direitos relacionados à privacidade ou tirar dúvidas sobre
-                esta política, entre em contato com Giliard Moura pelo e-mail{" "}
-                <a
-                  href="https://mail.google.com/mail/?view=cm&fs=1&to=opatrimonio71@gmail.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                Esta Política poderá ser atualizada em razão de mudanças nas
+                funcionalidades, nos serviços utilizados ou na legislação. A
+                versão vigente deverá apresentar a data de revisão. Para dúvidas ou
+                exercício dos direitos relativos à privacidade, entre em contato
+                com Giliard Moura pelo e-mail{" "}
+                <a href="mailto:opatrimonio71@gmail.com">
                   opatrimonio71@gmail.com
-                </a>.
+                </a>
+                .
               </p>
             </section>
           </div>

@@ -9,9 +9,10 @@ import colegio from "../../assets/colegio-diocesano.jpg";
 import palacio from "../../assets/palacio-episcopal.jpeg";
 import "./PatrimonioMaterial.css";
 
-const camara = "https://res.cloudinary.com/nmvcfqcp/image/upload/v1796852171/camara_municipal.jpg";
+const camara =
+  "https://res.cloudinary.com/nmvcfqcp/image/upload/w_1400,c_limit,f_auto,q_auto/v1796852171/camara_municipal.jpg";
 const casaraoCvt =
-  "https://res.cloudinary.com/nmvcfqcp/image/upload/v1796852172/patrimonio_cvt.jpg";
+  "https://res.cloudinary.com/nmvcfqcp/image/upload/w_1400,c_limit,f_auto,q_auto/v1796852172/patrimonio_cvt.jpg";
 
 const patrimonio = [
   {
