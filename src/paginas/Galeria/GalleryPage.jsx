@@ -11,7 +11,6 @@ import {
 import { fogosaFamilies } from "../../data/fogosaImages";
 import { louceirasFamilies } from "../../data/louceirasImages";
 import "./Galeria.css";
-import patrimonioMaterial from "../../assets/optimized/foto_card_patrimonio_material.jpg";
 const brincantesPhotos = Object.entries(boiPaiDoCampoImageUrls);
 const familiesByCategory = {
   Fogosa: fogosaFamilies,
@@ -33,12 +32,11 @@ const naturalPhotoPathSort = ([pathA], [pathB]) =>
     sensitivity: "base",
   });
 
-const filters = ["Todos", "Boi Pai do Campo", "Louceiras", "Fogosa", "Patrimônio Material"];
+const filters = ["Todos", "Boi Pai do Campo", "Louceiras", "Fogosa"];
 const filterSlugs = {
   "Boi Pai do Campo": "boi-pai-do-campo",
   Louceiras: "louceiras",
   Fogosa: "fogosa",
-  "Patrimônio Material": "patrimonio-material",
 };
 const filtersBySlug = Object.fromEntries(
   Object.entries(filterSlugs).map(([filter, slug]) => [slug, filter]),
@@ -114,10 +112,6 @@ const galleryEntries = [
       link: "/louceiras",
     })),
   ),
-  { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 01", image: patrimonioMaterial, link: "/patrimonio-material" },
-  { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 04", image: patrimonioMaterial, link: "/patrimonio-material" },
-  { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 05", image: patrimonioMaterial, link: "/patrimonio-material" },
-  { category: "Patrimônio Material", title: "Registro fotográfico do patrimônio", type: "Fotografia", meta: "Registro 06", image: patrimonioMaterial, link: "/patrimonio-material" },
 ];
 
 export default function GalleryPage() {

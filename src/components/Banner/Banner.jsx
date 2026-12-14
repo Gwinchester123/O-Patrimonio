@@ -1,10 +1,13 @@
 import "./Banner.css";
-import bannerImage from "../../assets/banner-pagina-inicial.jpg";
 
 export default function Banner() {
   return (
     <section className="hero" id="inicio">
-      <img className="hero-background" src={bannerImage} alt="" />
+      <img
+        className="hero-background"
+        src="https://res.cloudinary.com/nmvcfqcp/image/upload/v1796852159/PHOTO-2026-12-05-12-09-25.jpg"
+        alt=""
+      />
       <div className="hero-overlay"></div>
 
       <div className="hero-content">
